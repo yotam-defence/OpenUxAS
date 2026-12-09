@@ -136,6 +136,9 @@ help:
 	@echo "Available targets:"
 	@echo "   all:   Compile the project"
 	@echo "   clean: Clean all build artefacts"
+	@echo "   rust:  Build the Rust workspace (src/rust) in release mode"
+	@echo "   rust-test: Run the tests of the Rust workspace"
+	@echo "   rust-lint: Run clippy and check the formatting of the Rust workspace"
 	@echo "   help:  This target"
 	@echo
 	@echo "User variables:"
@@ -153,6 +156,19 @@ clean:
 
 all: $(OBJECT_DIR)/uxas
 	@echo "[Project compiled]"
+
+# Rust workspace (requires cargo)
+.PHONY: rust rust-test rust-lint
+
+rust:
+	cd src/rust && cargo build --workspace --release
+
+rust-test:
+	cd src/rust && cargo test --workspace
+
+rust-lint:
+	cd src/rust && cargo clippy --workspace --all-targets -- -D warnings
+	cd src/rust && cargo fmt --all --check
 
 # Main compilation and link
 $(OBJECT_DIR)/uxas.o: $(SOURCE_DIR)/UxAS_Main.cpp

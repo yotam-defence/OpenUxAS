@@ -1,0 +1,10 @@
+[package]
+name = "uxas-utils"
+version.workspace = true
+edition.workspace = true
+license-file.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
