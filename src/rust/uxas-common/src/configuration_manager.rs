@@ -560,6 +560,6 @@ mod tests {
     fn constants() {
         assert_eq!(ROOT_DATAIN_DIRECTORY, "./datain/");
         assert_eq!(ROOT_DATAREF_DIRECTORY, "./dataref/");
-        assert!(!IS_ZEROMQ_MULTIPART_MESSAGE);
+        const { assert!(!IS_ZEROMQ_MULTIPART_MESSAGE) };
     }
 }

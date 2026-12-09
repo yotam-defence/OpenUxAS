@@ -111,7 +111,10 @@ fn run_with(cli: &Cli, out: &mut dyn Write, err: &mut dyn Write) -> io::Result<u
     } else if cli.dry_run {
         writeln!(out, "No bridge addresses found in the XML file (dry run)")?;
     } else {
-        writeln!(out, "Could not get bridge's two TCP addresses from XML file")?;
+        writeln!(
+            out,
+            "Could not get bridge's two TCP addresses from XML file"
+        )?;
         return Ok(EXIT_FAILURE);
     }
 

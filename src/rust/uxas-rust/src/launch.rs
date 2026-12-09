@@ -230,7 +230,7 @@ mod tests {
 
     impl ServiceFactory for FakeFactory {
         fn instantiate_service(&self, service_type_name: &str) -> Option<Box<dyn Service>> {
-            let known = self.known.iter().any(|name| *name == service_type_name);
+            let known = self.known.contains(&service_type_name);
             let service = FakeService {
                 configure_ok: self.configure_ok,
                 start_ok: self.start_ok,
