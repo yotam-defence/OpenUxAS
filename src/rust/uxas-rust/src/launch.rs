@@ -14,6 +14,10 @@ use uxas_common::string_constant::S_TYPE;
 
 /// The type of the bridge whose addresses are used to talk to the rest of UxAS.
 pub const PUBLISH_PULL_BRIDGE_TYPE: &str = "LmcpObjectNetworkPublishPullBridge";
+/// Bridge attribute holding the address messages from the hub are published on.
+const ADDRESS_PUB: &str = "AddressPUB";
+/// Bridge attribute holding the address messages to the hub are pulled from.
+const ADDRESS_PULL: &str = "AddressPULL";
 
 /// A service that can be configured, initialized and started.
 pub trait Service {
@@ -173,8 +177,8 @@ pub fn get_lmcp_socket_addresses(
 ) -> io::Result<BridgeAddresses> {
     for node in &bridges.children {
         if node.attribute_or_empty(S_TYPE) == PUBLISH_PULL_BRIDGE_TYPE {
-            let pub_address = node.attribute_or_empty("AddressPUB").to_owned();
-            let pull_address = node.attribute_or_empty("AddressPULL").to_owned();
+            let pub_address = node.attribute_or_empty(ADDRESS_PUB).to_owned();
+            let pull_address = node.attribute_or_empty(ADDRESS_PULL).to_owned();
             writeln!(out, "Found bridge addressPUB:  \"{pub_address}\"")?;
             writeln!(out, "Found bridge addressPULL: \"{pull_address}\"")?;
             return Ok(BridgeAddresses {

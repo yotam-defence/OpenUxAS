@@ -97,13 +97,19 @@ pub enum ConfigError {
     #[error("the UxAS element has no EntityType attribute")]
     MissingEntityType,
     /// The `EntityType` is longer than [`ENTITY_TYPE_MAX_LENGTH`].
-    #[error("EntityType is {0} bytes long, the maximum is 255")]
+    #[error(
+        "EntityType is {0} bytes long, the maximum is {max}",
+        max = ENTITY_TYPE_MAX_LENGTH
+    )]
     EntityTypeTooLong(usize),
     /// No base XML configuration is loaded.
     #[error("no base XML configuration is loaded")]
     NotLoaded,
     /// The root data work directory is longer than [`ROOT_WORK_DIR_CAPACITY`].
-    #[error("root data work directory is {0} bytes long, the maximum is 255")]
+    #[error(
+        "root data work directory is {0} bytes long, the maximum is {max}",
+        max = ROOT_WORK_DIR_CAPACITY
+    )]
     RootDataWorkDirectoryTooLong(usize),
 }
 
