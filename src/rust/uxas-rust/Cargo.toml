@@ -1,0 +1,18 @@
+[package]
+name = "uxas-rust"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+uxas-common = { path = "../uxas-common" }
+uxas-utils = { path = "../uxas-utils" }
+clap.workspace = true
+ctrlc.workspace = true
+
+[[bin]]
+name = "uxas-rust"
+path = "src/main.rs"

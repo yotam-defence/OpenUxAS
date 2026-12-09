@@ -78,3 +78,9 @@ uxas-ada
 tests/cpp/log
 tests/cpp/results
 tests/proof/out
+src/rust/target/
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+*.pyo
