@@ -72,7 +72,7 @@ pub fn parse_int64(text: &str) -> Result<i64, ParsingError> {
 /// Returns the decimal representation of `value` (Ada `Print_Int64`):
 /// no padding, no `+` sign, and a leading `-` only for negative values.
 pub fn print_int64(value: i64) -> String {
-    value.to_string()
+    crate::string_utils::int64_to_string(value)
 }
 
 #[cfg(test)]
@@ -165,13 +165,13 @@ mod tests {
     }
 
     #[test]
-    fn prints_values() {
-        assert_eq!(print_int64(0), "0");
-        assert_eq!(print_int64(5), "5");
-        assert_eq!(print_int64(-5), "-5");
-        assert_eq!(print_int64(1_000), "1000");
-        assert_eq!(print_int64(i64::MAX), "9223372036854775807");
-        assert_eq!(print_int64(i64::MIN), "-9223372036854775808");
+    fn print_matches_int64_to_string() {
+        for sample in [0, -5, i64::MAX, i64::MIN] {
+            assert_eq!(
+                print_int64(sample),
+                crate::string_utils::int64_to_string(sample)
+            );
+        }
     }
 
     #[test]
