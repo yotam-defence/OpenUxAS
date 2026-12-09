@@ -40,6 +40,25 @@ pub(crate) fn check_fits(
     }
 }
 
+/// Validates an amend of `by_len` units at one-based `start` against a value
+/// of `length` units and the given `capacity`.
+///
+/// Returns the zero-based start and the end of the amended region.
+pub(crate) fn validate_amend(
+    length: usize,
+    capacity: usize,
+    by_len: usize,
+    start: usize,
+) -> Result<(usize, usize), AmendError> {
+    if start == 0 || start > length {
+        return Err(IndexError::new(start, length).into());
+    }
+    let from = start - 1;
+    let new_end = total_length(from, by_len)?;
+    check_fits(0, new_end, capacity)?;
+    Ok((from, new_end))
+}
+
 /// Slides a list into a fresh zero-based vector (Ada `Normalized`).
 ///
 /// Ada arrays may have arbitrary bounds; Rust slices are always
@@ -184,9 +203,7 @@ impl<T: Clone> BoundedSequence<T> {
     ///
     /// Fails when `content` is longer than `capacity`.
     pub fn instance_with_capacity(capacity: usize, content: &[T]) -> Result<Self, CapacityError> {
-        if content.len() > capacity {
-            return Err(CapacityError::new(content.len(), capacity));
-        }
+        check_fits(0, content.len(), capacity)?;
         Ok(Self {
             capacity,
             items: content.to_vec(),
@@ -205,9 +222,7 @@ impl<T: Clone> BoundedSequence<T> {
     ///
     /// Fails, leaving `self` unchanged, when `source` does not fit.
     pub fn copy_from_slice(&mut self, source: &[T]) -> Result<(), CapacityError> {
-        if source.len() > self.capacity {
-            return Err(CapacityError::new(source.len(), self.capacity));
-        }
+        check_fits(0, source.len(), self.capacity)?;
         self.items.clear();
         self.items.extend_from_slice(source);
         Ok(())
@@ -289,15 +304,7 @@ impl<T: Clone> BoundedSequence<T> {
     /// `Start - 1 + By'Length <= Capacity`.
     pub fn amend_slice(&mut self, by: &[T], start: usize) -> Result<(), AmendError> {
         let length = self.items.len();
-        if start == 0 || start > length {
-            return Err(IndexError::new(start, length).into());
-        }
-        let from = start - 1;
-        let new_end = total_length(from, by.len())?;
-        if new_end > self.capacity {
-            let error = CapacityError::new(new_end, self.capacity);
-            return Err(error.into());
-        }
+        let (from, _) = validate_amend(length, self.capacity, by.len(), start)?;
         let overlap = by.len().min(length - from);
         let target = &mut self.items[from..from + overlap];
         target.clone_from_slice(&by[..overlap]);

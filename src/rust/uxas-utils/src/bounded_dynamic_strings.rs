@@ -11,7 +11,7 @@
 use std::fmt;
 use std::hash::{Hash, Hasher};
 
-use crate::bounded_dynamic_arrays::{check_fits, total_length};
+use crate::bounded_dynamic_arrays::{check_fits, total_length, validate_amend};
 use crate::errors::{AmendError, CapacityError, IndexError};
 
 /// A string with a fixed byte capacity and a logical current length.
@@ -49,9 +49,7 @@ impl BoundedString {
     ///
     /// Fails when `content` is longer than `capacity` bytes.
     pub fn instance_with_capacity(capacity: usize, content: &str) -> Result<Self, CapacityError> {
-        if content.len() > capacity {
-            return Err(CapacityError::new(content.len(), capacity));
-        }
+        check_fits(0, content.len(), capacity)?;
         Ok(Self {
             capacity,
             text: content.to_owned(),
@@ -64,9 +62,7 @@ impl BoundedString {
     /// Fails when the character does not fit in `capacity` bytes.
     pub fn instance_with_char(capacity: usize, content: char) -> Result<Self, CapacityError> {
         let width = content.len_utf8();
-        if width > capacity {
-            return Err(CapacityError::new(width, capacity));
-        }
+        check_fits(0, width, capacity)?;
         Ok(Self {
             capacity,
             text: content.to_string(),
@@ -126,9 +122,7 @@ impl BoundedString {
     ///
     /// Fails, leaving `self` unchanged, when `source` does not fit.
     pub fn copy_from_str(&mut self, source: &str) -> Result<(), CapacityError> {
-        if source.len() > self.capacity {
-            return Err(CapacityError::new(source.len(), self.capacity));
-        }
+        check_fits(0, source.len(), self.capacity)?;
         self.text.clear();
         self.text.push_str(source);
         Ok(())
@@ -140,9 +134,7 @@ impl BoundedString {
     /// Fails, leaving `self` unchanged, when the character does not fit.
     pub fn copy_from_char(&mut self, source: char) -> Result<(), CapacityError> {
         let width = source.len_utf8();
-        if width > self.capacity {
-            return Err(CapacityError::new(width, self.capacity));
-        }
+        check_fits(0, width, self.capacity)?;
         self.text.clear();
         self.text.push(source);
         Ok(())
@@ -234,15 +226,7 @@ impl BoundedString {
     /// `Start - 1 + By'Length <= Capacity`.
     pub fn amend_str(&mut self, by: &str, start: usize) -> Result<(), AmendError> {
         let length = self.text.len();
-        if start == 0 || start > length {
-            return Err(IndexError::new(start, length).into());
-        }
-        let from = start - 1;
-        let new_end = total_length(from, by.len())?;
-        if new_end > self.capacity {
-            let error = CapacityError::new(new_end, self.capacity);
-            return Err(error.into());
-        }
+        let (from, new_end) = validate_amend(length, self.capacity, by.len(), start)?;
         let to = new_end.min(length);
         if !self.text.is_char_boundary(from) {
             return Err(IndexError::new(start, length).into());
@@ -264,10 +248,7 @@ impl BoundedString {
         let existing = self.value_at(start)?;
         let from = start - 1;
         let new_length = length - existing.len_utf8() + by.len_utf8();
-        if new_length > self.capacity {
-            let error = CapacityError::new(new_length, self.capacity);
-            return Err(error.into());
-        }
+        check_fits(0, new_length, self.capacity)?;
         let mut buffer = [0_u8; 4];
         let replacement: &str = by.encode_utf8(&mut buffer);
         let to = from + existing.len_utf8();
