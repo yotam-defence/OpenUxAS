@@ -15,7 +15,7 @@ const CHILD_ENV: &str = "UXAS_CTRL_C_CHILD";
 fn sigint_exits_with_status_one() {
     if std::env::var_os(CHILD_ENV).is_some() {
         uxas_rust::install_ctrl_c_handler().expect("failed to install handler");
-        println!("ready");
+        println!("UXAS_CTRL_C_READY");
         std::thread::sleep(Duration::from_secs(30));
         return;
     }
@@ -31,7 +31,7 @@ fn sigint_exits_with_status_one() {
     let stdout = child.stdout.take().expect("child stdout");
     let mut ready = false;
     for line in BufReader::new(stdout).lines() {
-        if line.expect("read line") == "ready" {
+        if line.expect("read line").contains("UXAS_CTRL_C_READY") {
             ready = true;
             break;
         }
