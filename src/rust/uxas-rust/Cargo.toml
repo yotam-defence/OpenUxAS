@@ -9,9 +9,13 @@ workspace = true
 
 [dependencies]
 uxas-common = { path = "../uxas-common" }
-uxas-utils = { path = "../uxas-utils" }
 clap.workspace = true
 ctrlc.workspace = true
+thiserror.workspace = true
+
+[lib]
+name = "uxas_rust"
+path = "src/lib.rs"
 
 [[bin]]
 name = "uxas-rust"
