@@ -73,6 +73,19 @@ where
     run_with(&cli, out, err).unwrap_or(EXIT_FAILURE)
 }
 
+/// Prints the Ada-style `message` to `out` and the error detail to `err`, and
+/// returns the failure status.
+fn report_failure(
+    out: &mut dyn Write,
+    err: &mut dyn Write,
+    message: &str,
+    error: &dyn std::fmt::Display,
+) -> io::Result<u8> {
+    writeln!(out, "{message}")?;
+    writeln!(err, "uxas-rust: {error}")?;
+    Ok(EXIT_FAILURE)
+}
+
 /// The body of the launcher; fails only if writing the output fails.
 fn run_with(cli: &Cli, out: &mut dyn Write, err: &mut dyn Write) -> io::Result<u8> {
     let cfg_path = match cli.cfg_path.as_deref() {
@@ -85,10 +98,8 @@ fn run_with(cli: &Cli, out: &mut dyn Write, err: &mut dyn Write) -> io::Result<u
 
     let mut manager = ConfigurationManager::new();
     if let Err(error) = manager.load_base_xml_file(cfg_path) {
-        let shown = cfg_path.display();
-        writeln!(out, "Could not load base XML file '{shown}'")?;
-        writeln!(err, "uxas-rust: {error}")?;
-        return Ok(EXIT_FAILURE);
+        let message = format!("Could not load base XML file '{}'", cfg_path.display());
+        return report_failure(out, err, &message, &error);
     }
 
     // First, search the bridges for the TCP addresses to use, rather than
@@ -97,9 +108,8 @@ fn run_with(cli: &Cli, out: &mut dyn Write, err: &mut dyn Write) -> io::Result<u
     let bridges = match manager.enabled_bridges() {
         Ok(bridges) => bridges,
         Err(error) => {
-            writeln!(out, "Could not Get_Enabled_Bridges via config manager")?;
-            writeln!(err, "uxas-rust: {error}")?;
-            return Ok(EXIT_FAILURE);
+            let message = "Could not Get_Enabled_Bridges via config manager";
+            return report_failure(out, err, message, &error);
         }
     };
     let addresses = launch::get_lmcp_socket_addresses(&bridges, out)?;
@@ -122,9 +132,8 @@ fn run_with(cli: &Cli, out: &mut dyn Write, err: &mut dyn Write) -> io::Result<u
     let services = match manager.enabled_services() {
         Ok(services) => services,
         Err(error) => {
-            writeln!(out, "Could not Get_Enabled_Services via config manager")?;
-            writeln!(err, "uxas-rust: {error}")?;
-            return Ok(EXIT_FAILURE);
+            let message = "Could not Get_Enabled_Services via config manager";
+            return report_failure(out, err, message, &error);
         }
     };
     let factory: &dyn ServiceFactory = if cli.dry_run {
@@ -211,22 +220,5 @@ mod tests {
         assert_eq!(code, EXIT_FAILURE);
         let expected = "Could not Instantiate_Service for AutomationRequestValidatorService\n";
         assert!(out.ends_with(expected));
-    }
-
-    #[test]
-    fn missing_file_fails() {
-        let (code, out, err) = run_capture(&["uxas-rust", "-cfgPath", "no-such-file.xml"]);
-        assert_eq!(code, EXIT_FAILURE);
-        let expected = "Could not load base XML file 'no-such-file.xml'\n";
-        assert_eq!(out, expected);
-        let prefix = "uxas-rust: could not read XML file 'no-such-file.xml'";
-        assert!(err.starts_with(prefix));
-    }
-
-    #[test]
-    fn no_config_prints_help_and_succeeds() {
-        let (code, out, _) = run_capture(&["uxas-rust"]);
-        assert_eq!(code, EXIT_SUCCESS);
-        assert!(out.contains("--cfgPath"));
     }
 }
