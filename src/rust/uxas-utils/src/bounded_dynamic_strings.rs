@@ -154,11 +154,12 @@ impl BoundedString {
         self.concat_str(&right.text)
     }
 
-    /// Concatenates `self` followed by `right` (Ada `"&" (Sequence, List)`).
-    pub fn concat_str(&self, right: &str) -> Result<Self, CapacityError> {
-        let total = total_length(self.text.len(), right.len())?;
+    /// Builds a new string holding `left` followed by `right`, with capacity
+    /// exactly the combined length.
+    fn joined(left: &str, right: &str) -> Result<Self, CapacityError> {
+        let total = total_length(left.len(), right.len())?;
         let mut text = String::with_capacity(total);
-        text.push_str(&self.text);
+        text.push_str(left);
         text.push_str(right);
         Ok(Self {
             capacity: total,
@@ -166,42 +167,26 @@ impl BoundedString {
         })
     }
 
+    /// Concatenates `self` followed by `right` (Ada `"&" (Sequence, List)`).
+    pub fn concat_str(&self, right: &str) -> Result<Self, CapacityError> {
+        Self::joined(&self.text, right)
+    }
+
     /// Concatenates `left` followed by `self` (Ada `"&" (List, Sequence)`).
     pub fn prepend_str(&self, left: &str) -> Result<Self, CapacityError> {
-        let total = total_length(left.len(), self.text.len())?;
-        let mut text = String::with_capacity(total);
-        text.push_str(left);
-        text.push_str(&self.text);
-        Ok(Self {
-            capacity: total,
-            text,
-        })
+        Self::joined(left, &self.text)
     }
 
     /// Concatenates `self` followed by one character (Ada `"&" (Sequence,
     /// Component)`).
     pub fn concat_char(&self, right: char) -> Result<Self, CapacityError> {
-        let total = total_length(self.text.len(), right.len_utf8())?;
-        let mut text = String::with_capacity(total);
-        text.push_str(&self.text);
-        text.push(right);
-        Ok(Self {
-            capacity: total,
-            text,
-        })
+        Self::joined(&self.text, right.encode_utf8(&mut [0u8; 4]))
     }
 
     /// Concatenates one character followed by `self` (Ada `"&" (Component,
     /// Sequence)`).
     pub fn prepend_char(&self, left: char) -> Result<Self, CapacityError> {
-        let total = total_length(left.len_utf8(), self.text.len())?;
-        let mut text = String::with_capacity(total);
-        text.push(left);
-        text.push_str(&self.text);
-        Ok(Self {
-            capacity: total,
-            text,
-        })
+        Self::joined(left.encode_utf8(&mut [0u8; 4]), &self.text)
     }
 
     /// Appends `tail` (Ada `Append (Tail : Sequence; To)`).

@@ -219,11 +219,12 @@ impl<T: Clone> BoundedSequence<T> {
         self.concat_slice(&right.items)
     }
 
-    /// Concatenates `self` followed by `right` (Ada `"&" (Sequence, List)`).
-    pub fn concat_slice(&self, right: &[T]) -> Result<Self, CapacityError> {
-        let total = total_length(self.items.len(), right.len())?;
+    /// Builds a new sequence holding `left` followed by `right`, with
+    /// capacity exactly the combined length.
+    fn joined(left: &[T], right: &[T]) -> Result<Self, CapacityError> {
+        let total = total_length(left.len(), right.len())?;
         let mut items = Vec::with_capacity(total);
-        items.extend_from_slice(&self.items);
+        items.extend_from_slice(left);
         items.extend_from_slice(right);
         Ok(Self {
             capacity: total,
@@ -231,42 +232,26 @@ impl<T: Clone> BoundedSequence<T> {
         })
     }
 
+    /// Concatenates `self` followed by `right` (Ada `"&" (Sequence, List)`).
+    pub fn concat_slice(&self, right: &[T]) -> Result<Self, CapacityError> {
+        Self::joined(&self.items, right)
+    }
+
     /// Concatenates `left` followed by `self` (Ada `"&" (List, Sequence)`).
     pub fn prepend_slice(&self, left: &[T]) -> Result<Self, CapacityError> {
-        let total = total_length(left.len(), self.items.len())?;
-        let mut items = Vec::with_capacity(total);
-        items.extend_from_slice(left);
-        items.extend_from_slice(&self.items);
-        Ok(Self {
-            capacity: total,
-            items,
-        })
+        Self::joined(left, &self.items)
     }
 
     /// Concatenates `self` followed by one component (Ada `"&" (Sequence,
     /// Component)`).
     pub fn concat_item(&self, right: T) -> Result<Self, CapacityError> {
-        let total = total_length(self.items.len(), 1)?;
-        let mut items = Vec::with_capacity(total);
-        items.extend_from_slice(&self.items);
-        items.push(right);
-        Ok(Self {
-            capacity: total,
-            items,
-        })
+        Self::joined(&self.items, std::slice::from_ref(&right))
     }
 
     /// Concatenates one component followed by `self` (Ada `"&" (Component,
     /// Sequence)`).
     pub fn prepend_item(&self, left: T) -> Result<Self, CapacityError> {
-        let total = total_length(1, self.items.len())?;
-        let mut items = Vec::with_capacity(total);
-        items.push(left);
-        items.extend_from_slice(&self.items);
-        Ok(Self {
-            capacity: total,
-            items,
-        })
+        Self::joined(std::slice::from_ref(&left), &self.items)
     }
 
     /// Appends `tail` (Ada `Append (Tail : Sequence; To)`).
