@@ -67,13 +67,16 @@ pub const SERIAL_SENTINEL_AFTER_CHECKSUM_BASE: &str = "?^";
 pub const SERIAL_SENTINEL_AFTER_CHECKSUM_BASE_SIZE: usize =
     SERIAL_SENTINEL_AFTER_CHECKSUM_BASE.len();
 
+/// The base strings of the four sentinels, in framing order.
+const SENTINEL_BASES: [&str; 4] = [
+    SERIAL_SENTINEL_BEFORE_PAYLOAD_SIZE_BASE,
+    SERIAL_SENTINEL_AFTER_PAYLOAD_SIZE_BASE,
+    SERIAL_SENTINEL_BEFORE_CHECKSUM_BASE,
+    SERIAL_SENTINEL_AFTER_CHECKSUM_BASE,
+];
+
 /// The characters allowed in the payload size and checksum fields.
 pub const VALID_INTEGER_DIGITS: &str = "1234567890";
-
-const BEFORE_PAYLOAD_SIZE: &[u8] = SERIAL_SENTINEL_BEFORE_PAYLOAD_SIZE.as_bytes();
-const AFTER_PAYLOAD_SIZE: &[u8] = SERIAL_SENTINEL_AFTER_PAYLOAD_SIZE.as_bytes();
-const BEFORE_CHECKSUM: &[u8] = SERIAL_SENTINEL_BEFORE_CHECKSUM.as_bytes();
-const AFTER_CHECKSUM: &[u8] = SERIAL_SENTINEL_AFTER_CHECKSUM.as_bytes();
 
 /// First index of `needle` in `hay`. `needle` must not be empty.
 fn find(hay: &[u8], needle: &[u8]) -> Option<usize> {
@@ -134,13 +137,13 @@ pub fn calculated_checksum(data: &[u8]) -> u32 {
 /// original only logs a notice); see [`get_detect_sentinel_base_strings_message`].
 pub fn create_sentinelized_string(data: &[u8]) -> Vec<u8> {
     let mut framed = Vec::with_capacity(data.len() + 64);
-    framed.extend_from_slice(BEFORE_PAYLOAD_SIZE);
+    framed.extend_from_slice(SERIAL_SENTINEL_BEFORE_PAYLOAD_SIZE.as_bytes());
     framed.extend_from_slice(data.len().to_string().as_bytes());
-    framed.extend_from_slice(AFTER_PAYLOAD_SIZE);
+    framed.extend_from_slice(SERIAL_SENTINEL_AFTER_PAYLOAD_SIZE.as_bytes());
     framed.extend_from_slice(data);
-    framed.extend_from_slice(BEFORE_CHECKSUM);
+    framed.extend_from_slice(SERIAL_SENTINEL_BEFORE_CHECKSUM.as_bytes());
     framed.extend_from_slice(calculated_checksum(data).to_string().as_bytes());
-    framed.extend_from_slice(AFTER_CHECKSUM);
+    framed.extend_from_slice(SERIAL_SENTINEL_AFTER_CHECKSUM.as_bytes());
     framed
 }
 
@@ -150,14 +153,8 @@ pub fn create_sentinelized_string(data: &[u8]) -> Vec<u8> {
 /// Example: ``Found `+=` substring in position 3; found `#@` substring in
 /// position 9``.
 pub fn get_detect_sentinel_base_strings_message(data: &[u8]) -> Option<String> {
-    let bases = [
-        SERIAL_SENTINEL_BEFORE_PAYLOAD_SIZE_BASE,
-        SERIAL_SENTINEL_AFTER_PAYLOAD_SIZE_BASE,
-        SERIAL_SENTINEL_BEFORE_CHECKSUM_BASE,
-        SERIAL_SENTINEL_AFTER_CHECKSUM_BASE,
-    ];
     let mut message: Option<String> = None;
-    for base in bases {
+    for base in SENTINEL_BASES {
         if let Some(pos) = find(data, base.as_bytes()) {
             let piece = format!("`{base}` substring in position {pos}");
             let text = match message {
@@ -204,15 +201,27 @@ impl SentinelSerialBuffer {
     /// `i32::MAX` is invalid (the C++ original throws in that case).
     pub fn get_next_payload_string(&mut self, new_data_chunk: &[u8]) -> Vec<u8> {
         self.data.extend_from_slice(new_data_chunk);
-        let aft_checksum = match find(&self.data, AFTER_CHECKSUM) {
+        let aft_checksum = match find(&self.data, SERIAL_SENTINEL_AFTER_CHECKSUM.as_bytes()) {
             Some(index) => index,
             None => return Vec::new(),
         };
-        let inspect_length = aft_checksum + AFTER_CHECKSUM.len();
+        let inspect_length = aft_checksum + SERIAL_SENTINEL_AFTER_CHECKSUM.len();
 
-        let bef_checksum = rfind(&self.data, BEFORE_CHECKSUM, Some(aft_checksum));
-        let aft_payload_sz = rfind(&self.data, AFTER_PAYLOAD_SIZE, bef_checksum);
-        let bef_payload_sz = rfind(&self.data, BEFORE_PAYLOAD_SIZE, aft_payload_sz);
+        let bef_checksum = rfind(
+            &self.data,
+            SERIAL_SENTINEL_BEFORE_CHECKSUM.as_bytes(),
+            Some(aft_checksum),
+        );
+        let aft_payload_sz = rfind(
+            &self.data,
+            SERIAL_SENTINEL_AFTER_PAYLOAD_SIZE.as_bytes(),
+            bef_checksum,
+        );
+        let bef_payload_sz = rfind(
+            &self.data,
+            SERIAL_SENTINEL_BEFORE_PAYLOAD_SIZE.as_bytes(),
+            aft_payload_sz,
+        );
         let found = bef_checksum.zip(aft_payload_sz).zip(bef_payload_sz);
         let Some(((bef_checksum, aft_payload_sz), bef_payload_sz)) = found else {
             // erase the invalid data segment
@@ -231,9 +240,9 @@ impl SentinelSerialBuffer {
         let bef_checksum = bef_checksum - bef_payload_sz;
         let aft_checksum = aft_checksum - bef_payload_sz;
 
-        let size_start = BEFORE_PAYLOAD_SIZE.len();
-        let payload_start = aft_payload_sz + AFTER_PAYLOAD_SIZE.len();
-        let checksum_start = bef_checksum + BEFORE_CHECKSUM.len();
+        let size_start = SERIAL_SENTINEL_BEFORE_PAYLOAD_SIZE.len();
+        let payload_start = aft_payload_sz + SERIAL_SENTINEL_AFTER_PAYLOAD_SIZE.len();
+        let checksum_start = bef_checksum + SERIAL_SENTINEL_BEFORE_CHECKSUM.len();
         let size_digits = slice(&whole, size_start, aft_payload_sz);
         let checksum_digits = slice(&whole, checksum_start, aft_checksum);
         let payload = slice(&whole, payload_start, bef_checksum);
