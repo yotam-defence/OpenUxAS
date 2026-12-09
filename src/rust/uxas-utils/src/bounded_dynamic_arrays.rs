@@ -27,6 +27,19 @@ pub(crate) fn total_length(first: usize, second: usize) -> Result<usize, Capacit
     }
 }
 
+/// Fails unless `extra` more units fit within `capacity` on top of `current`.
+pub(crate) fn check_fits(
+    current: usize,
+    extra: usize,
+    capacity: usize,
+) -> Result<(), CapacityError> {
+    match current.checked_add(extra) {
+        Some(total) if total <= capacity => Ok(()),
+        Some(total) => Err(CapacityError::new(total, capacity)),
+        None => Err(CapacityError::new(usize::MAX, capacity)),
+    }
+}
+
 /// Slides a list into a fresh zero-based vector (Ada `Normalized`).
 ///
 /// Ada arrays may have arbitrary bounds; Rust slices are always
@@ -152,11 +165,7 @@ impl<T> BoundedSequence<T> {
 
     /// Fails unless `extra` more components fit within the capacity.
     fn ensure_room(&self, extra: usize) -> Result<(), CapacityError> {
-        match self.items.len().checked_add(extra) {
-            Some(total) if total <= self.capacity => Ok(()),
-            Some(total) => Err(CapacityError::new(total, self.capacity)),
-            None => Err(CapacityError::new(usize::MAX, self.capacity)),
-        }
+        check_fits(self.items.len(), extra, self.capacity)
     }
 }
 

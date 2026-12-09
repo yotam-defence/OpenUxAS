@@ -11,7 +11,7 @@
 use std::fmt;
 use std::hash::{Hash, Hasher};
 
-use crate::bounded_dynamic_arrays::total_length;
+use crate::bounded_dynamic_arrays::{check_fits, total_length};
 use crate::errors::{AmendError, CapacityError, IndexError};
 
 /// A string with a fixed byte capacity and a logical current length.
@@ -403,11 +403,7 @@ impl BoundedString {
 
     /// Fails unless `extra` more bytes fit within the capacity.
     fn ensure_room(&self, extra: usize) -> Result<(), CapacityError> {
-        match self.text.len().checked_add(extra) {
-            Some(total) if total <= self.capacity => Ok(()),
-            Some(total) => Err(CapacityError::new(total, self.capacity)),
-            None => Err(CapacityError::new(usize::MAX, self.capacity)),
-        }
+        check_fits(self.text.len(), extra, self.capacity)
     }
 }
 
