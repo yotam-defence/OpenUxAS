@@ -18,8 +18,8 @@ project(OpenUxAS
     LANGUAGES CXX
 )
 
-# ---- C++ standard (C++11 for this milestone; Milestone 3 upgrades to C++20) -
-set(CMAKE_CXX_STANDARD 11)
+# ---- C++ standard -----------------------------------------------------------
+set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
