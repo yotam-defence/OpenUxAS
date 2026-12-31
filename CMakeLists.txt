@@ -26,12 +26,6 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 # ---- Position-independent code (matches -fPIC in the old Makefile) ---------
 set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 
-# ---- Compile definitions (suppress Boost deprecation warnings) -------------
-add_compile_definitions(
-    BOOST_ALLOW_DEPRECATED_HEADERS
-    BOOST_GEOMETRY_DISABLE_DEPRECATED_03_WARNING
-)
-
 # ---- Export compile_commands.json for tooling (clangd, IDEs) ---------------
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
