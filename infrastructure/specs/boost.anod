@@ -17,8 +17,8 @@ from e3.anod.spec import Anod
 class Boost(spec('common')):
     """Boost provides free peer-reviewed portable C++ source libraries."""
 
-    NAME = "boost_1_74_0.tar.bz2"
-    URL = f"https://archives.boost.io/release/1.74.0/source/{NAME}"
+    NAME = "boost_1_85_0.tar.bz2"
+    URL = f"https://archives.boost.io/release/1.85.0/source/{NAME}"
 
     @property
     def build_deps(self):
@@ -41,7 +41,7 @@ class Boost(spec('common')):
         bootstrap_args = [os.environ.get('SHELL', '/bin/bash'), './bootstrap.sh',
                           '--prefix=%s' % unixpath(self['INSTALL_DIR']),
                           '--without-icu',
-                          '--with-libraries=filesystem,system,regex,date_time']
+                          '--with-libraries=regex,date_time']
         self.shell(*bootstrap_args, cwd=self['SRC_DIR'])
         if self.env.build.os.name == 'darwin':
             toolset = 'darwin'
