@@ -35,10 +35,8 @@ endmacro()
 #         full Boost super-repo is impractically large)
 # ---------------------------------------------------------------------------
 set(BOOST_INCLUDE_LIBRARIES
-    filesystem
     regex
     date_time
-    system
     geometry
     graph
     polygon

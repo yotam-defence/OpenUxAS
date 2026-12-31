@@ -73,12 +73,12 @@ endif
 
 # Linker flags
 ifeq ($(PLATFORM),linux)
-    LINKER_FLAGS:=-std=c++11 -llmcp -lzyre -lpugixml -lboost_filesystem \
--lboost_regex -lboost_date_time -lboost_system -lSQLiteCpp -lsqlite3 \
+    LINKER_FLAGS:=-std=c++11 -llmcp -lzyre -lpugixml \
+-lboost_regex -lboost_date_time -lSQLiteCpp -lsqlite3 \
 -lczmq -luuid -lserial -lzmq -ldl -lpthread -static-libstdc++ -static-libgcc
 else
-    LINKER_FLAGS:=-std=c++11 -llmcp -lzyre -lpugixml -lboost_filesystem \
--lboost_regex -lboost_date_time -lboost_system -lSQLiteCpp -lsqlite3 \
+    LINKER_FLAGS:=-std=c++11 -llmcp -lzyre -lpugixml \
+-lboost_regex -lboost_date_time -lSQLiteCpp -lsqlite3 \
 -lczmq -lserial -lzmq -ldl -lpthread
 endif
 

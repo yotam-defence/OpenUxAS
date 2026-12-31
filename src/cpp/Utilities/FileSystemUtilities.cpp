@@ -21,11 +21,13 @@
 #include "UxAS_Log.h"
 #include "Constants/Constants_FileSystem.h"
 
-//BOOST FILESYSTEM
-#include <boost/filesystem.hpp>
 #include <boost/regex.hpp>
 
+#include <filesystem>
 #include <fstream>      //std::ofstream
+#include <iomanip>      //std::setfill, std::setw
+#include <iostream>     //std::cout
+#include <system_error> //std::error_code
 
 
 namespace uxas
@@ -43,9 +45,9 @@ namespace utilities
         {
             // check to see how many files are in directory
             size_t szNumberFiles(0);
-            boost::filesystem::directory_iterator end_itr; // Default ctor yields past-the-end
+            std::filesystem::directory_iterator end_itr; // Default ctor yields past-the-end
             // count the number of entries in the directory (could just count files)
-            for (boost::filesystem::directory_iterator itDirectorySub(strPath); itDirectorySub != end_itr; ++itDirectorySub)
+            for (std::filesystem::directory_iterator itDirectorySub(strPath); itDirectorySub != end_itr; ++itDirectorySub)
             {
                 szNumberFiles++;
             }
@@ -104,16 +106,16 @@ namespace utilities
             const boost::regex my_filter(sstrFilter.str());
             boost::smatch what;
 
-            boost::filesystem::directory_iterator itDirectory(strPath);
-            boost::filesystem::directory_iterator end_itr; // Default ctor yields past-the-end
-            boost::filesystem::path pthPathSave; // save the directory with the largest "numerical" name
+            std::filesystem::directory_iterator itDirectory(strPath);
+            std::filesystem::directory_iterator end_itr; // Default ctor yields past-the-end
+            std::filesystem::path pthPathSave; // save the directory with the largest "numerical" name
             int iDirectoryNumberMax = 0;
             bool bAddNewDirectory(false);
 
             //find the subdirectory that has the largest number prefix
             for (; itDirectory != end_itr; itDirectory++)
             {
-                if (boost::filesystem::is_directory(itDirectory->status()))
+                if (std::filesystem::is_directory(itDirectory->status()))
                 {
                     if (boost::regex_match(itDirectory->path().filename().string(), what, my_filter))
                     {
@@ -141,7 +143,7 @@ namespace utilities
                 // found largest directory, now check to see how many files are in it
                 size_t szNumberFiles(0);
                 // count the number of entries in the directory (could just count files)
-                for (boost::filesystem::directory_iterator itDirectorySub(pthPathSave); itDirectorySub != end_itr; ++itDirectorySub)
+                for (std::filesystem::directory_iterator itDirectorySub(pthPathSave); itDirectorySub != end_itr; ++itDirectorySub)
                 {
                     szNumberFiles++;
                 }
@@ -213,8 +215,8 @@ namespace utilities
 
         if (bSuccess)
         {
-            boost::filesystem::directory_iterator itDirectory(strDataPath);
-            boost::filesystem::directory_iterator end_itr; // Default ctor yields past-the-end
+            std::filesystem::directory_iterator itDirectory(strDataPath);
+            std::filesystem::directory_iterator end_itr; // Default ctor yields past-the-end
             int iDirectoryNumberMax = 0;
 
             // check directories with a FILE_NAME_NUMBER_DIGITS digit prefix
@@ -225,7 +227,7 @@ namespace utilities
 
             for (; itDirectory != end_itr; itDirectory++)
             {
-                if (boost::filesystem::is_directory(itDirectory->status()))
+                if (std::filesystem::is_directory(itDirectory->status()))
                 {
                     if (boost::regex_match(itDirectory->path().filename().string(), what, my_filter))
                     {
@@ -268,27 +270,27 @@ namespace utilities
 
         //std::cout << "IIIII c_FileSystemUtilities::bCreateDirectory-> strDataPath[" << strDataPath << "]" << "\n";
         // make sure path exists
-        if (!boost::filesystem::exists(strDataPath))
+        if (!std::filesystem::exists(strDataPath))
         {
-            boost::system::error_code ec;
-            boost::filesystem::path pthDataPathLocal(strDataPath);
+            std::error_code ec;
+            std::filesystem::path pthDataPathLocal(strDataPath);
             try
             {
-                boost::filesystem::create_directories(pthDataPathLocal, ec);
-                if (ec != boost::system::errc::success)
+                std::filesystem::create_directories(pthDataPathLocal, ec);
+                if (ec)
                 {
                     sstrErrors << "Failed to create directory: [" << pthDataPathLocal.generic_string() << "] ERROR:[" << ec.message() << "]" << std::endl;
                     std::cout << "IIIII sstrErrors[" << sstrErrors.str() << "]" << "\n";
                     bSuccess = false;
                 }
             }
-            catch (boost::filesystem::filesystem_error &e)
+            catch (std::filesystem::filesystem_error &e)
             {
                 //std::cerr << e.what() << std::endl; 
                 sstrErrors << "Failed to create directory: [" << pthDataPathLocal.generic_string() << "] ERROR:[" << e.what() << "]" << std::endl;
                 bSuccess = false;
             }
-        } //if (!boost::filesystem::exists(strDataPath))
+        } //if (!std::filesystem::exists(strDataPath))
         return (bSuccess);
     };
 

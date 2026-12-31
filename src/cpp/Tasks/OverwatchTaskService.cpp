@@ -27,7 +27,7 @@
 #include "afrl/cmasi/GimbalConfiguration.h"
 #include "afrl/cmasi/LoiterAction.h"
 
-#include "boost/filesystem.hpp"
+#include <filesystem>
 
 #include <sstream>      //std::stringstream
 #include <iostream>     // std::cout, cerr, etc
@@ -104,7 +104,7 @@ OverwatchTaskService::processRecievedLmcpMessageDynamicTask(std::shared_ptr<avta
             // add to measured entity log
             // time (ms since 1 Jan 1970), lat (deg), lon (deg), speed (m/s), heading (deg)
             bool addlogheader = false;
-            if( !boost::filesystem::exists( m_workDirectoryPath + "/" + "measured.csv" ) )
+            if( !std::filesystem::exists( m_workDirectoryPath + "/" + "measured.csv" ) )
                 addlogheader = true;
 
             std::ofstream logfile;
@@ -221,7 +221,7 @@ std::shared_ptr<afrl::cmasi::Location3D> OverwatchTaskService::calculateTargetLo
     // add to estimated entity log
     // time (ms since 1 Jan 1970), lat (deg), lon (deg), speed (m/s), heading (deg)
     bool addlogheader = false;
-    if( !boost::filesystem::exists( m_workDirectoryPath + "/" + "estimated.csv" ) )
+    if( !std::filesystem::exists( m_workDirectoryPath + "/" + "estimated.csv" ) )
         addlogheader = true;
 
     std::ofstream logfile;
