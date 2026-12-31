@@ -7,7 +7,7 @@
 *******************************************************************************
 -->
 
-   <title> C++11 Programming Practices Recommendations</title>
+   <title> C++ Programming Practices Recommendations</title>
    <link rel="STYLESHEET" href="cppprogramming_style.css" type="text/css">
 </head>
 
@@ -20,7 +20,7 @@
 *******************************************************************************
 -->
 <center>
-<h1 class="title">C++11 Programming Practice Recommendations</h1>
+<h1 class="title">C++ Programming Practice Recommendations</h1>
 
 <br>
 
@@ -87,7 +87,7 @@
 This document lists C++11 coding recommendations common in the C++ development
 community.  While recommendations make use of the C++11 language 
 standard, they do not provide comprehensive guidance for use of all C++11 
-features.  These recommendations are forward compatible with C++14.
+features.  OpenUxAS is built as C++20, where these recommendations remain valid.
 
 </p><p>
 This document was derived from <a href="http://geosoft.no/development/cpppractice.html">C++ Programming Practice Guidelines</a>.  
@@ -621,21 +621,12 @@ Prefer using <tt>std::make_unique</tt> and
 The only exception is for cases when custom delete functions are necessary 
 or the passing of braced initializers is important to implementation.  
 In these cases only, 
-use the <tt>new</tt> instead of the <tt>make</tt> functions.  
-For C++11 (only), 
-the template shown in the code example should be added <a href="#ref7">[3]</a>.
+use the <tt>new</tt> instead of the <tt>make</tt> functions.
 </td>
 </tr>
 
 <tr>
-<td class="example2">// add make_unique function missing from C++11 (but included in C++14)
-template&lt;typename T, typename... Args&gt;
-std::unique_ptr&lt;T&gt; make_unique(Args&&... params)
-{
-   return std::unique_ptr&lt;T&gt;(new T(std::forward&lt;Args&gt;(params)...));
-}
-
-// create base class unique smart pointer to a derived class object
+<td class="example2">// create base class unique smart pointer to a derived class object
 std::unique_ptr&lt;MyBaseClass&gt; baseClass_up = std::make_unique&lt;MyDerivedClass&gt;();
 
 // create base class shared smart pointer to a derived class object

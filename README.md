@@ -56,6 +56,8 @@ Before you begin, you will need:
 1. Ubuntu 22.04 or 20.04
 2. git
 
+OpenUxAS is built as C++20, so the C++ compiler must support it (verified with GCC 13).
+
 Use git to clone this repository:
 
     $ git clone https://github.com/afrl-rq/OpenUxAS

@@ -31,7 +31,7 @@ Adding New Services: Step-By-Step
         *SERVICE REGISTRATION SECTION* e.g.:
 
         [auto svc =
-        uxas::stduxas::make\_unique&lt;afrl::cmasi::AreaSearchTask&gt;();]{}
+        std::make\_unique&lt;afrl::cmasi::AreaSearchTask&gt;();]{}
 
     3.  if the new service is a task, include the header file of the
         corresponding task message in the section labeled *INCLUDE TASK
