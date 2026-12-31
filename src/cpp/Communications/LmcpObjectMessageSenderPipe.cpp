@@ -11,7 +11,7 @@
 #include "ZeroMqSocketConfiguration.h"
 #include "SerialHelper.h"
 #include "Constants/UxAS_String.h"
-#include "stdUniquePtr.h"
+#include <memory>
 
 #include "avtas/lmcp/ByteBuffer.h"
 #include "avtas/lmcp/Factory.h"
@@ -77,7 +77,7 @@ LmcpObjectMessageSenderPipe::initializeZmqSocket(const std::string& sourceGroup,
                              zmqhighWaterMark,
                              zmqhighWaterMark);
 
-    m_transportSender = uxas::stduxas::make_unique<uxas::communications::transport::ZeroMqAddressedAttributedMessageSender>(
+    m_transportSender = std::make_unique<uxas::communications::transport::ZeroMqAddressedAttributedMessageSender>(
             (zmqSocketType == ZMQ_STREAM ? true : false));
     m_transportSender->initialize(sourceGroup, m_entityId, m_serviceId, zmqLmcpNetworkSendSocket);
 };

@@ -9,6 +9,8 @@
 
 #include "LmcpObjectNetworkPublishPullBridge.h"
 
+#include <memory>
+
 #include "UxAS_ConfigurationManager.h"
 #include "UxAS_Log.h"
 #include "Constants/UxAS_String.h"
@@ -107,7 +109,7 @@ LmcpObjectNetworkPublishPullBridge::initialize()
 bool
 LmcpObjectNetworkPublishPullBridge::start()
 {
-    m_externalReceiveProcessingThread = uxas::stduxas::make_unique<std::thread>(&LmcpObjectNetworkPublishPullBridge
+    m_externalReceiveProcessingThread = std::make_unique<std::thread>(&LmcpObjectNetworkPublishPullBridge
         ::executeExternalSerializedLmcpObjectReceiveProcessing, this);
     UXAS_LOG_INFORM(s_typeName(), "::start pull receive processing thread [", m_externalReceiveProcessingThread->get_id(), "]");
     return (true);

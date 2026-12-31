@@ -10,7 +10,7 @@
 #ifndef UXAS_MESSAGE_DATA_SERIAL_HELPER_H
 #define UXAS_MESSAGE_DATA_SERIAL_HELPER_H
 
-#include "stdUniquePtr.h"
+#include <memory>
 
 #include "afrl/cmasi/KeyValuePair.h"
 #include "afrl/cmasi/ServiceStatus.h"
@@ -63,8 +63,8 @@ public:
         		<< " with baud rate " << baudRate
 				<< " during " << actionString << " operation";
         errorMessage = ss.str();
-        std::unique_ptr<afrl::cmasi::ServiceStatus> serviceStatus = uxas::stduxas::make_unique<afrl::cmasi::ServiceStatus>();
-        std::unique_ptr<afrl::cmasi::KeyValuePair> keyValuePair = uxas::stduxas::make_unique<afrl::cmasi::KeyValuePair>();
+        std::unique_ptr<afrl::cmasi::ServiceStatus> serviceStatus = std::make_unique<afrl::cmasi::ServiceStatus>();
+        std::unique_ptr<afrl::cmasi::KeyValuePair> keyValuePair = std::make_unique<afrl::cmasi::KeyValuePair>();
         keyValuePair->setKey(std::string("EXCEPTION " + networkActorType));
         keyValuePair->setValue(errorMessage);
         serviceStatus->getInfo().push_back(keyValuePair.get());

@@ -15,7 +15,7 @@
 
 #include "UxAS_Log.h"
 
-#include "stdUniquePtr.h"
+#include <memory>
 
 #include <string>
 #include <tuple>
@@ -64,7 +64,7 @@ public:
             return (m_isValid);
         }
 
-        m_messageAttributes = uxas::stduxas::make_unique<MessageAttributes>();
+        m_messageAttributes = std::make_unique<MessageAttributes>();
         if (m_messageAttributes->setAttributes(std::move(contentType), std::move(descriptor), std::move(sourceGroup), std::move(sourceEntityId), std::move(sourceServiceId)))
         {
             m_address.clear();
@@ -182,7 +182,7 @@ protected:
             return (m_isValid);
         }
 
-        m_messageAttributes = uxas::stduxas::make_unique<MessageAttributes>();
+        m_messageAttributes = std::make_unique<MessageAttributes>();
         if (!m_messageAttributes->setAttributesFromDelimitedString(
             delimitedString.substr(endOfAddressDelimIndex + 1, endOfMessageAttributesDelimIndex - (endOfAddressDelimIndex + 1))))
         {

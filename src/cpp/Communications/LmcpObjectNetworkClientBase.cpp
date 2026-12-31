@@ -11,7 +11,7 @@
 #include "UxAS_ConfigurationManager.h"
 #include "UxAS_Log.h"
 #include "Constants/UxAS_String.h"
-#include "stdUniquePtr.h"
+#include <memory>
 
 #include "uxas/messages/uxnative/KillService.h"
 
@@ -143,11 +143,11 @@ LmcpObjectNetworkClientBase::initializeAndStart()
     switch (m_receiveProcessingType)
     {
         case ReceiveProcessingType::LMCP:
-            m_networkClientThread = uxas::stduxas::make_unique<std::thread>(&LmcpObjectNetworkClientBase::executeNetworkClient, this);
+            m_networkClientThread = std::make_unique<std::thread>(&LmcpObjectNetworkClientBase::executeNetworkClient, this);
             UXAS_LOG_INFORM(m_networkClientTypeName, "::initializeAndStart started LMCP network client processing thread [", m_networkClientThread->get_id(), "]");
             break;
         case ReceiveProcessingType::SERIALIZED_LMCP:
-            m_networkClientThread = uxas::stduxas::make_unique<std::thread>(&LmcpObjectNetworkClientBase::executeSerializedNetworkClient, this);
+            m_networkClientThread = std::make_unique<std::thread>(&LmcpObjectNetworkClientBase::executeSerializedNetworkClient, this);
             UXAS_LOG_INFORM(m_networkClientTypeName, "::initializeAndStart started LMCP network client serialized processing thread [", m_networkClientThread->get_id(), "]");
             break;
         default:

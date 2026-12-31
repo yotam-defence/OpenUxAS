@@ -8,6 +8,8 @@
 // ===============================================================================
 
 #include "ZmqTcpSenderReceiver.h"
+
+#include <memory>
 #include "UxAS_Log.h"
 
 namespace uxas {
@@ -19,8 +21,8 @@ ZmqTcpSenderReceiver::ZmqTcpSenderReceiver()
     UXAS_LOG_DEBUG_VERBOSE(typeid(this).name(),"::",__func__,":TRACE");
     auto socket = std::make_shared<ZmqTcpSocket>(std::make_shared<ZmqSocketInitializer>());
     m_socket = socket;
-    m_sender = stduxas::make_unique<ZmqTcpSender>(socket,m_clients);
-    m_receiver = stduxas::make_unique<ZmqTcpReceiver>(socket,m_clients);
+    m_sender = std::make_unique<ZmqTcpSender>(socket,m_clients);
+    m_receiver = std::make_unique<ZmqTcpReceiver>(socket,m_clients);
 }
 
 bool ZmqTcpSenderReceiver::initialize(const std::string& address, bool isServer) {

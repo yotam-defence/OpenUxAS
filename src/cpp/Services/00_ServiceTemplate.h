@@ -43,7 +43,7 @@ namespace service
  * "UXAS_00_SERVICE_TEMPLATE_H" to match the new service name</li>
  * <li> include the new service header file in ServiceManager.cpp</li>
  * <li> add a dummy instance of the new service in ServiceManager.cpp, e.g.
- * {auto svc = uxas::stduxas::make_unique<uxas::service::MyNewService>();} 
+ * {auto svc = std::make_unique<uxas::service::MyNewService>();} 
  * Note: this is required to link the new service in when building UxAS</li>
  *  
  * </ul> @n

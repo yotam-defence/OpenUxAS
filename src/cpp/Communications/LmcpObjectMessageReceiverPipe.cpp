@@ -13,7 +13,7 @@
 #include "ZeroMqSocketConfiguration.h"
 #include "UxAS_Log.h"
 #include "Constants/UxAS_String.h"
-#include "stdUniquePtr.h"
+#include <memory>
 
 #include "avtas/lmcp/ByteBuffer.h"
 #include "avtas/lmcp/Factory.h"
@@ -80,7 +80,7 @@ LmcpObjectMessageReceiverPipe::initializeZmqSocket(uint32_t entityId, uint32_t s
                                   zmqhighWaterMark,
                                   zmqhighWaterMark);
 
-    m_transportReceiver = uxas::stduxas::make_unique<uxas::communications::transport::ZeroMqAddressedAttributedMessageReceiver>(
+    m_transportReceiver = std::make_unique<uxas::communications::transport::ZeroMqAddressedAttributedMessageReceiver>(
             (zmqSocketType == ZMQ_STREAM ? true : false));
     m_transportReceiver->initialize(m_entityId, m_serviceId, zmqLmcpNetworkReceiveSocket);
 };
@@ -120,7 +120,7 @@ LmcpObjectMessageReceiverPipe::getNextMessageObject()
         if (lmcpObject)
         {
             std::unique_ptr<uxas::communications::data::LmcpMessage> lmcpMessage 
-                    = uxas::stduxas::make_unique<uxas::communications::data::LmcpMessage>
+                    = std::make_unique<uxas::communications::data::LmcpMessage>
               (nextZeroMqMessage->getMessageAttributesOwnership(), std::move(lmcpObject));
             return (lmcpMessage);
         }

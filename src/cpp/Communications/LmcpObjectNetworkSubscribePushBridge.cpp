@@ -9,6 +9,8 @@
 
 #include "LmcpObjectNetworkSubscribePushBridge.h"
 
+#include <memory>
+
 #include "UxAS_ConfigurationManager.h"
 #include "UxAS_Log.h"
 #include "Constants/UxAS_String.h"
@@ -141,7 +143,7 @@ LmcpObjectNetworkSubscribePushBridge::initialize()
 bool
 LmcpObjectNetworkSubscribePushBridge::start()
 {
-    m_externalReceiveProcessingThread = uxas::stduxas::make_unique<std::thread>(&LmcpObjectNetworkSubscribePushBridge
+    m_externalReceiveProcessingThread = std::make_unique<std::thread>(&LmcpObjectNetworkSubscribePushBridge
         ::executeExternalSerializedLmcpObjectReceiveProcessing, this);
     UXAS_LOG_INFORM(s_typeName(), "::start subscribe receive processing thread [", m_externalReceiveProcessingThread->get_id(), "]");
     return (true);

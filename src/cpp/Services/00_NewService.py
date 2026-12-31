@@ -43,7 +43,7 @@ def main():
 
 	headersString = '// DO NOT REMOVE - USED TO AUTOMATICALLY ADD NEW SERVICE HEADERS'
 	codeString = '// DO NOT REMOVE - USED TO AUTOMATICALLY ADD NEW SERVICE DUMMY INSTANCES'
-	newCodeString = '{0}\n{{auto svc = uxas::stduxas::make_unique<uxas::service::{1}>();}}'.format(codeString,newServiceName)
+	newCodeString = '{0}\n{{auto svc = std::make_unique<uxas::service::{1}>();}}'.format(codeString,newServiceName)
 	replaceValues = {
 		headersString : '{0}\n#include "{1}.h"'.format(headersString,newServiceName),
 		codeString : newCodeString,

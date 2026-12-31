@@ -9,6 +9,8 @@
 
 #include "LmcpObjectNetworkServer.h"
 
+#include <memory>
+
 #include "UxAS_ConfigurationManager.h"
 #include "UxAS_Log.h"
 
@@ -44,7 +46,7 @@ LmcpObjectNetworkServer::initializeAndStart()
 
     if (isStarted)
     {
-        m_thread = uxas::stduxas::make_unique<std::thread>(&LmcpObjectNetworkServer::executeNetworkServer, this);
+        m_thread = std::make_unique<std::thread>(&LmcpObjectNetworkServer::executeNetworkServer, this);
         UXAS_LOG_INFORM("LmcpObjectNetworkServer::initializeAndStart started LMCP network server processing thread [", m_thread->get_id(), "]");
     }
     return (isStarted);

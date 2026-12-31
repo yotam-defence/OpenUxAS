@@ -11,7 +11,7 @@
 
 #include "UxAS_Log.h"
 
-#include "stdUniquePtr.h"
+#include <memory>
 #include "UxAS_StringUtil.h"
 
 #include <iostream>
@@ -53,21 +53,21 @@ std::unique_ptr<std::string>
 SentinelSerialBuffer::getDetectSentinelBaseStringsMessage(const std::string& data)
 {
     //TODO - simplify
-    std::unique_ptr<std::string> detectMsg = uxas::stduxas::make_unique<std::string>();
+    std::unique_ptr<std::string> detectMsg = std::make_unique<std::string>();
     auto befPayloadSzBase = data.find(getSerialSentinelBeforePayloadSizeBase());
     auto aftPayloadSzBase = data.find(getSerialSentinelAfterPayloadSizeBase());
     auto befChecksumBase = data.find(getSerialSentinelBeforeChecksumBase());
     auto aftChecksumBase = data.find(getSerialSentinelAfterChecksumBase());
     if (befPayloadSzBase != std::string::npos)
     {
-        detectMsg = uxas::stduxas::make_unique<std::string>();
+        detectMsg = std::make_unique<std::string>();
         detectMsg->append("Found `" + getSerialSentinelBeforePayloadSizeBase() + "` substring in position " + std::to_string(befPayloadSzBase));
     }
     if (aftPayloadSzBase != std::string::npos)
     {
         if (!detectMsg)
         {
-            detectMsg = uxas::stduxas::make_unique<std::string>();
+            detectMsg = std::make_unique<std::string>();
             detectMsg->append("Found `" + getSerialSentinelAfterPayloadSizeBase() + "` substring in position " + std::to_string(aftPayloadSzBase));
         }
         else
@@ -79,7 +79,7 @@ SentinelSerialBuffer::getDetectSentinelBaseStringsMessage(const std::string& dat
     {
         if (!detectMsg)
         {
-            detectMsg = uxas::stduxas::make_unique<std::string>();
+            detectMsg = std::make_unique<std::string>();
             detectMsg->append("Found `" + getSerialSentinelBeforeChecksumBase() + "` substring in position " + std::to_string(befChecksumBase));
         }
         else
@@ -91,7 +91,7 @@ SentinelSerialBuffer::getDetectSentinelBaseStringsMessage(const std::string& dat
     {
         if (!detectMsg)
         {
-            detectMsg = uxas::stduxas::make_unique<std::string>();
+            detectMsg = std::make_unique<std::string>();
             detectMsg->append("Found `" + getSerialSentinelAfterChecksumBase() + "` substring in position " + std::to_string(aftChecksumBase));
         }
         else

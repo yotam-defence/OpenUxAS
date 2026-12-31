@@ -14,7 +14,7 @@
 #include "UxAS_ConfigurationManager.h"
 #include "Constants/UxAS_String.h"
 #include "UxAS_Log.h"
-#include "stdUniquePtr.h"
+#include <memory>
 #include "Constants/Constant_Strings.h"
 #include "FileSystemUtilities.h"
 
@@ -234,7 +234,7 @@ ServiceManager::initialize()
             {
                 UXAS_LOG_WARN(s_typeName(), "::initialize unexpectedly initialized and started zero services");
             }
-            std::unique_ptr<uxas::messages::uxnative::StartupComplete> startupComplete = uxas::stduxas::make_unique<uxas::messages::uxnative::StartupComplete>();
+            std::unique_ptr<uxas::messages::uxnative::StartupComplete> startupComplete = std::make_unique<uxas::messages::uxnative::StartupComplete>();
             sendLmcpObjectBroadcastMessage(std::move(startupComplete));
         }
         else if (uxasEnabledSvcsXml.empty())
@@ -567,7 +567,7 @@ ServiceManager::terminateAllServices()
             UXAS_LOG_INFORM(s_typeName(), "::terminateAllServices sending [", uxas::messages::uxnative::KillService::TypeName, "] message to ", svcIt->second->m_serviceType, " having entity ID [", svcIt->second->m_entityId, "] and service ID [", svcIt->second->m_serviceId, "]");
 
             std::cout << std::endl << s_typeName() << "::terminateAllServices sending [" << uxas::messages::uxnative::KillService::TypeName << "] message to " << svcIt->second->m_serviceType << " having entity ID [" << svcIt->second->m_entityId << "] and service ID [" << svcIt->second->m_serviceId << "]" << std::endl;
-            auto killService = uxas::stduxas::make_unique<uxas::messages::uxnative::KillService>();
+            auto killService = std::make_unique<uxas::messages::uxnative::KillService>();
             killService->setServiceID(svcIt->second->m_networkId);
             sendLmcpObjectLimitedCastMessage(getNetworkClientUnicastAddress(m_entityIdString, svcIt->second->m_networkId), std::move(killService));
         }

@@ -13,7 +13,7 @@
 #include "UxAS_Log.h"
 #include "Constants/UxAS_String.h"
 #include "UxAS_Time.h"
-#include "stdUniquePtr.h"
+#include <memory>
 
 #include "avtas/lmcp/Factory.h"
 
@@ -136,7 +136,7 @@ LmcpObjectNetworkTcpBridge::initialize()
 bool
 LmcpObjectNetworkTcpBridge::start()
 {
-    m_tcpProcessingThread = uxas::stduxas::make_unique<std::thread>(&LmcpObjectNetworkTcpBridge::executeTcpReceiveProcessing, this);
+    m_tcpProcessingThread = std::make_unique<std::thread>(&LmcpObjectNetworkTcpBridge::executeTcpReceiveProcessing, this);
     UXAS_LOG_INFORM(s_typeName(), "::start TCP receive processing thread [", m_tcpProcessingThread->get_id(), "]");
     return (true);
 };
@@ -206,7 +206,7 @@ LmcpObjectNetworkTcpBridge::executeTcpReceiveProcessing()
         {
             UXAS_LOG_DEBUG_VERBOSE_BRIDGE("LmcpObjectNetworkTcpBridge::executeTcpReceiveProcessing BEFORE calling receivedTcpMessage");
             std::unique_ptr<uxas::communications::data::AddressedAttributedMessage> receivedTcpMessage =
-                stduxas::make_unique<data::AddressedAttributedMessage>(m_externalLmcpMsgTcpReceiverSenderPipe->receive());
+                std::make_unique<data::AddressedAttributedMessage>(m_externalLmcpMsgTcpReceiverSenderPipe->receive());
 
             UXAS_LOG_DEBUG_VERBOSE_BRIDGE("LmcpObjectNetworkTcpBridge::executeTcpReceiveProcessing RECEIVED EXTERNAL serialized message");
             UXAS_LOG_DEBUG_VERBOSE_BRIDGE("Address:          [", receivedTcpMessage->getAddress(), "]");

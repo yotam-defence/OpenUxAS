@@ -14,7 +14,7 @@
 
 #include "avtas/lmcp/Factory.h"
 
-#include "stdUniquePtr.h"
+#include <memory>
 
 #include <string>
 #include <tuple>

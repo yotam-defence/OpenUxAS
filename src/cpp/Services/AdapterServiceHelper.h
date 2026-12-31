@@ -10,7 +10,7 @@
 #ifndef UXAS_SERVICE_ADAPTER_ADAPTER_SERVICE_HELPER_H
 #define UXAS_SERVICE_ADAPTER_ADAPTER_SERVICE_HELPER_H
 
-#include "stdUniquePtr.h"
+#include <memory>
 
 #include "afrl/cmasi/AirVehicleConfiguration.h"
 #include "afrl/cmasi/AirVehicleState.h"
@@ -66,8 +66,8 @@ public:
         
         errorMessage = serviceType + ": Error on serial port " 
                 + ttyDevice + " during " + actionString + " operation";
-        std::unique_ptr<afrl::cmasi::ServiceStatus> serviceStatus = uxas::stduxas::make_unique<afrl::cmasi::ServiceStatus>();
-        std::unique_ptr<afrl::cmasi::KeyValuePair> keyValuePair = uxas::stduxas::make_unique<afrl::cmasi::KeyValuePair>();
+        std::unique_ptr<afrl::cmasi::ServiceStatus> serviceStatus = std::make_unique<afrl::cmasi::ServiceStatus>();
+        std::unique_ptr<afrl::cmasi::KeyValuePair> keyValuePair = std::make_unique<afrl::cmasi::KeyValuePair>();
         keyValuePair->setKey(std::string("EXCEPTION " + serviceType));
         keyValuePair->setValue(errorMessage);
         serviceStatus->getInfo().push_back(keyValuePair.get());

@@ -10,7 +10,7 @@
 #include "LmcpObjectNetworkZeroMqZyreBridge.h"
 #include "UxAS_Log.h"
 #include "Constants/UxAS_String.h"
-#include "stdUniquePtr.h"
+#include <memory>
 #include "Constants/Constant_Strings.h"
 #include "Constants/Constants_Control.h"
 
@@ -60,7 +60,7 @@ LmcpObjectNetworkZeroMqZyreBridge::configure(const pugi::xml_node& bridgeXmlNode
 {
     bool isSuccess{true};
 
-    m_headerKeyValuePairs = uxas::stduxas::make_unique<std::unordered_map<std::string, std::string>>();
+    m_headerKeyValuePairs = std::make_unique<std::unordered_map<std::string, std::string>>();
     m_headerKeyValuePairs->emplace(uxas::common::StringConstant::EntityID(), m_entityIdString);
     m_headerKeyValuePairs->emplace(uxas::common::StringConstant::EntityType(), m_entityType);
     
@@ -339,7 +339,7 @@ LmcpObjectNetworkZeroMqZyreBridge::zyreEnterMessageHandler(const std::string& zy
 
     // broadcast entity join message
     UXAS_LOG_INFORM_ASSIGNMENT(s_typeName(), "::zyreEnterMessageHandler broadcasting EntityJoin for type [", entityTypeKvPairIt->second, "] ID [", entityIdKvPairIt->second, "]");
-    std::unique_ptr<uxas::messages::uxnative::EntityJoin> entityJoin = uxas::stduxas::make_unique<uxas::messages::uxnative::EntityJoin>();
+    std::unique_ptr<uxas::messages::uxnative::EntityJoin> entityJoin = std::make_unique<uxas::messages::uxnative::EntityJoin>();
     entityJoin->setEntityID(std::stoull(entityIdKvPairIt->second));
     entityJoin->setLabel(entityTypeKvPairIt->second);
     sendLmcpObjectBroadcastMessage(std::move(entityJoin));
@@ -387,7 +387,7 @@ LmcpObjectNetworkZeroMqZyreBridge::zyreExitMessageHandler(const std::string& zyr
     {
         // broadcast entity exit message
         UXAS_LOG_INFORM(s_typeName(), "::zyreEnterMessageHandler broadcasting EntityExit for type [", uuidEntityTypeIdPairIt->second.first, "] ID [", uuidEntityTypeIdPairIt->second.second, "]");
-        std::unique_ptr<uxas::messages::uxnative::EntityExit> entityExit = uxas::stduxas::make_unique<uxas::messages::uxnative::EntityExit>();
+        std::unique_ptr<uxas::messages::uxnative::EntityExit> entityExit = std::make_unique<uxas::messages::uxnative::EntityExit>();
         entityExit->setEntityID(std::stoi(uuidEntityTypeIdPairIt->second.second));
         entityExit->setLabel(uuidEntityTypeIdPairIt->second.first);
         sendLmcpObjectBroadcastMessage(std::move(entityExit));
@@ -415,7 +415,7 @@ LmcpObjectNetworkZeroMqZyreBridge::zyreWhisperMessageHandler(const std::string& 
         {
             UXAS_LOG_DEBUG_VERBOSE(s_typeName(), "::zyreWhisperMessageHandler processing received Zyre data string segment");
             std::unique_ptr<uxas::communications::data::AddressedAttributedMessage> recvdAddAttMsg
-                    = uxas::stduxas::make_unique<uxas::communications::data::AddressedAttributedMessage>();
+                    = std::make_unique<uxas::communications::data::AddressedAttributedMessage>();
             if (recvdAddAttMsg->setAddressAttributesAndPayloadFromDelimitedString(std::move(recvdZyreDataSegment)))
             {
                 UXAS_LOG_INFORM(s_typeName(), "::zyreWhisperMessageHandler processing ", recvdAddAttMsg->getMessageAttributesReference()->getDescriptor(),

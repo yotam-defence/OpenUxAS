@@ -11,7 +11,7 @@
 #define COMMUNICATIONS_THREAD_RUNNER_BASE_H
 
 #include "IThreadExecutor.h"
-#include "stdUniquePtr.h"
+#include <memory>
 
 #include <thread>
 

@@ -9,7 +9,7 @@
 
 #include "ZeroMqFabric.h"
 
-#include "stdUniquePtr.h"
+#include <memory>
 #include "UxAS_Log.h"
 
 #include <chrono>
@@ -31,7 +31,7 @@ ZeroMqFabric::getInstance()
     if (!ZeroMqFabric::s_instance)
     {
         s_instance.reset(new ZeroMqFabric);
-        s_instance->m_zmqContext = uxas::stduxas::make_unique<zmq::context_t>(1);
+        s_instance->m_zmqContext = std::make_unique<zmq::context_t>(1);
     }
 
     return *s_instance;
@@ -67,7 +67,7 @@ ZeroMqFabric::createSocket(const ZeroMqSocketConfiguration& socketConfiguration)
     }
     
     UXAS_LOG_DEBUGGING("ZeroMqFabric::createSocket attempting to build socket of type ", socketConfiguration.m_zmqSocketType);
-    std::unique_ptr<zmq::socket_t> zmqSocket = uxas::stduxas::make_unique<zmq::socket_t>(*m_zmqContext, socketConfiguration.m_zmqSocketType);
+    std::unique_ptr<zmq::socket_t> zmqSocket = std::make_unique<zmq::socket_t>(*m_zmqContext, socketConfiguration.m_zmqSocketType);
     
     if(!zmqSocket)
     {

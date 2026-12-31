@@ -8,6 +8,8 @@
 // ===============================================================================
 
 #include "ThreadRunnerBase.h"
+
+#include <memory>
 #include "UxAS_Log.h"
 
 namespace uxas {
@@ -25,7 +27,7 @@ ThreadRunnerBase::~ThreadRunnerBase() {
 
 bool ThreadRunnerBase::run() {
     UXAS_LOG_DEBUG_VERBOSE(typeid(this).name(),"::",__func__,":TRACE");
-    m_thread = uxas::stduxas::make_unique<std::thread>(&IThreadExecutor<>::executeOnThread, this);
+    m_thread = std::make_unique<std::thread>(&IThreadExecutor<>::executeOnThread, this);
     return true;
 }
 

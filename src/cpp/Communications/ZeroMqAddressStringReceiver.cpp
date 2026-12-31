@@ -11,7 +11,7 @@
 
 #include "UxAS_ConfigurationManager.h"
 
-#include "stdUniquePtr.h"
+#include <memory>
 
 #include "UxAS_ZeroMQ.h"
 
@@ -44,13 +44,13 @@ ZeroMqAddressStringReceiver::getNextAddress()
                 size_t payloadSize = zframe_size(frameData);
 
                 std::string framePayload(reinterpret_cast<const char*> (payloadData), payloadSize);
-                address = uxas::stduxas::make_unique<std::string>(std::move(framePayload));
+                address = std::make_unique<std::string>(std::move(framePayload));
 
                 zframe_destroy(&frameData);
             }
             else
             {
-                address = uxas::stduxas::make_unique<std::string>(n_ZMQ::s_recv(*m_zmqSocket));
+                address = std::make_unique<std::string>(n_ZMQ::s_recv(*m_zmqSocket));
             }
         }
     } //if(m_zmqSocket)
