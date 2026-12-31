@@ -167,7 +167,7 @@ RouteAggregatorService::processReceivedLmcpMessage(std::unique_ptr<uxas::communi
     else if (afrl::impact::isImpactAutomationRequest(receivedLmcpMessage->m_object.get()))
     {
         auto sreq = std::static_pointer_cast<afrl::impact::ImpactAutomationRequest>(receivedLmcpMessage->m_object);
-        auto areq = std::shared_ptr<uxas::messages::task::UniqueAutomationRequest>();
+        auto areq = std::make_shared<uxas::messages::task::UniqueAutomationRequest>();
         areq->setOriginalRequest(sreq->getTrialRequest()->clone());
         m_uniqueAutomationRequests[m_autoRequestId++] = areq;
         areq->setRequestID(m_autoRequestId);
