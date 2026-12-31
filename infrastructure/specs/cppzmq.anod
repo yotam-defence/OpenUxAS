@@ -15,4 +15,4 @@ class CppZMQ(spec('github')):
     @Anod.primitive()
     def build(self):
         self.deps['zeromq'].setenv()
-        self.cmake_build()
+        self.cmake_build(params={'CPPZMQ_BUILD_TESTS': 'OFF'})
