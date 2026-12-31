@@ -347,7 +347,7 @@ void RendezvousTask::buildTaskPlanOptions()
 
 bool RendezvousTask::isProcessTaskImplementationRouteResponse(std::shared_ptr<uxas::messages::task::TaskImplementationResponse>& taskImplementationResponse,
                 std::shared_ptr<TaskOptionClass>& taskOptionClass,
-                int64_t& waypointId, std::shared_ptr<uxas::messages::route::RoutePlan>& route)
+                int64_t& waypointId, std::shared_ptr<uxas::messages::route::RoutePlan>& /*route*/)
 {
     UXAS_LOG_INFORM_ASSIGNMENT(s_typeName(), " Rendezvous Task processing route response!");
     

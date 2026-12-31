@@ -1055,7 +1055,7 @@ double CTrajectory::dCalculateTrajectoryDubins(CAssignment& assignMinimum,
                                                       const double& dTurnRadius_m,
                                                       const double& dCommandSpeed_mps,
                                                       const double& dMinimumWaypointSeparation_m,
-                                                      const double& dObjectID)
+                                                      const double& /*dObjectID*/)
 {
 
     //  This function calculates the minimum path between two points

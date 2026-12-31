@@ -54,7 +54,7 @@ ImpactPointSearchTaskService::ImpactPointSearchTaskService()
 ImpactPointSearchTaskService::~ImpactPointSearchTaskService() { };
 
 bool
-ImpactPointSearchTaskService::configureTask(const pugi::xml_node& ndComponent)
+ImpactPointSearchTaskService::configureTask(const pugi::xml_node& /*ndComponent*/)
 
 {
     std::string strBasePath = m_workDirectoryPath;
@@ -378,8 +378,8 @@ bool ImpactPointSearchTaskService::isCalculateOption(const int64_t& taskId, int6
     return (isSuccessful);
 }
 
-bool ImpactPointSearchTaskService::isProcessTaskImplementationRouteResponse(std::shared_ptr<uxas::messages::task::TaskImplementationResponse>& taskImplementationResponse, std::shared_ptr<TaskOptionClass>& taskOptionClass,
-                                                                            int64_t& waypointId, std::shared_ptr<uxas::messages::route::RoutePlan>& route)
+bool ImpactPointSearchTaskService::isProcessTaskImplementationRouteResponse(std::shared_ptr<uxas::messages::task::TaskImplementationResponse>& taskImplementationResponse, std::shared_ptr<TaskOptionClass>& /*taskOptionClass*/,
+                                                                            int64_t& /*waypointId*/, std::shared_ptr<uxas::messages::route::RoutePlan>& /*route*/)
 {
     //add the desired action, if any
     if (!taskImplementationResponse->getTaskWaypoints().empty())
@@ -437,7 +437,7 @@ bool ImpactPointSearchTaskService::isProcessTaskImplementationRouteResponse(std:
     return (false); // want the base class to build the response
 }
 
-void ImpactPointSearchTaskService::activeEntityState(const std::shared_ptr<afrl::cmasi::EntityState>& entityState)
+void ImpactPointSearchTaskService::activeEntityState(const std::shared_ptr<afrl::cmasi::EntityState>& /*entityState*/)
 {
 }
 

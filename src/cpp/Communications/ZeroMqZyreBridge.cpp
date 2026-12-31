@@ -337,7 +337,7 @@ ZeroMqZyreBridge::executeZyreEventProcessing()
             }
             else
             {
-                int rc = zpoller_remove(poller, zyre_socket(m_zyreNode));
+                [[maybe_unused]] int rc = zpoller_remove(poller, zyre_socket(m_zyreNode));
                 assert(rc == 0);
                 zpoller_destroy(&poller);
                 break;

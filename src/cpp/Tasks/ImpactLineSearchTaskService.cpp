@@ -517,8 +517,8 @@ bool ImpactLineSearchTaskService::isCalculateOption(const int64_t& taskId, const
     return (isSuccess);
 };
 
-bool ImpactLineSearchTaskService::isProcessTaskImplementationRouteResponse(std::shared_ptr<uxas::messages::task::TaskImplementationResponse>& taskImplementationResponse, std::shared_ptr<TaskOptionClass>& taskOptionClass,
-        int64_t& waypointId, std::shared_ptr<uxas::messages::route::RoutePlan>& route)
+bool ImpactLineSearchTaskService::isProcessTaskImplementationRouteResponse(std::shared_ptr<uxas::messages::task::TaskImplementationResponse>& /*taskImplementationResponse*/, std::shared_ptr<TaskOptionClass>& taskOptionClass,
+        int64_t& /*waypointId*/, std::shared_ptr<uxas::messages::route::RoutePlan>& /*route*/)
 {
     auto itDpss = m_optionIdVsDpss.find(taskOptionClass->m_taskOption->getOptionID());
     if (itDpss != m_optionIdVsDpss.end())

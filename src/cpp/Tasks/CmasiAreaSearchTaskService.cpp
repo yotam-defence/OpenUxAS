@@ -62,7 +62,7 @@ CmasiAreaSearchTaskService::CmasiAreaSearchTaskService()
 CmasiAreaSearchTaskService::~CmasiAreaSearchTaskService() { };
 
 bool
-CmasiAreaSearchTaskService::configureTask(const pugi::xml_node& ndComponent)
+CmasiAreaSearchTaskService::configureTask(const pugi::xml_node& /*ndComponent*/)
 
 {
     std::string strBasePath = m_workDirectoryPath;

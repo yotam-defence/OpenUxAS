@@ -61,7 +61,7 @@ AssignmentCoordinatorTaskService::~AssignmentCoordinatorTaskService()
 };
 
 bool
-AssignmentCoordinatorTaskService::configureTask(const pugi::xml_node& ndComponent)
+AssignmentCoordinatorTaskService::configureTask(const pugi::xml_node& /*ndComponent*/)
 
 {
     bool isSuccess(true);

@@ -57,7 +57,7 @@ CommRelayTaskService::~CommRelayTaskService()
 };
 
 bool
-CommRelayTaskService::configureDynamicTask(const pugi::xml_node& ndComponent)
+CommRelayTaskService::configureDynamicTask(const pugi::xml_node& /*ndComponent*/)
 
 {
     std::string strBasePath = m_workDirectoryPath;
@@ -148,7 +148,6 @@ CommRelayTaskService::processRecievedLmcpMessageDynamicTask(std::shared_ptr<avta
 std::shared_ptr<afrl::cmasi::Location3D> CommRelayTaskService::calculateTargetLocation(const std::shared_ptr<afrl::cmasi::EntityState> entityState)
 {
     auto middle = std::shared_ptr<afrl::cmasi::Location3D>(entityState->getLocation()->clone());
-    int64_t optionId(TaskOptionClass::m_firstOptionId);
     if (m_supportedEntityStateLast)
     {
         // look up speed to use for commanding vehicle

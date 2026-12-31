@@ -48,7 +48,7 @@ void CUnitConversions::Initialize(const double& dLatitudeInit_rad, const double&
     }
 };
 
-void CUnitConversions::ReInitialize(const double& dLatitudeInit_rad, const double& dLongitudeInit_rad)
+void CUnitConversions::ReInitialize(const double& /*dLatitudeInit_rad*/, const double& /*dLongitudeInit_rad*/)
 {
 //    m_bInitialized = false;
 //    Initialize(dLatitudeInit_rad,dLongitudeInit_rad);

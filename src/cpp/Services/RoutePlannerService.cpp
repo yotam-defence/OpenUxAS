@@ -51,7 +51,7 @@ RoutePlannerService::~RoutePlannerService()
 };
 
 bool
-RoutePlannerService::configure(const pugi::xml_node& serviceXmlNode)
+RoutePlannerService::configure(const pugi::xml_node& /*serviceXmlNode*/)
 {
     // Need to track:
     //  (1) environment construction (keep-in/keep-out zones and operating region)

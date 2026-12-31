@@ -64,7 +64,7 @@ CmasiPointSearchTaskService::~CmasiPointSearchTaskService() {
 };
 
 bool
-CmasiPointSearchTaskService::configureTask(const pugi::xml_node& ndComponent)
+CmasiPointSearchTaskService::configureTask(const pugi::xml_node& /*ndComponent*/)
 
 {
     m_pointSearchTask = std::dynamic_pointer_cast<afrl::cmasi::PointSearchTask>(m_task);
@@ -292,9 +292,9 @@ void CmasiPointSearchTaskService::activeEntityState(const std::shared_ptr<afrl::
     sendSharedLmcpObjectBroadcastMessage(newMessage);
 }
 
-bool CmasiPointSearchTaskService::isProcessTaskImplementationRouteResponse(std::shared_ptr<uxas::messages::task::TaskImplementationResponse>& taskImplementationResponse,
-    std::shared_ptr<TaskOptionClass>& taskOptionClass,
-    int64_t& waypointId, std::shared_ptr<uxas::messages::route::RoutePlan>& route)
+bool CmasiPointSearchTaskService::isProcessTaskImplementationRouteResponse([[maybe_unused]] std::shared_ptr<uxas::messages::task::TaskImplementationResponse>& taskImplementationResponse,
+    std::shared_ptr<TaskOptionClass>& /*taskOptionClass*/,
+    int64_t& /*waypointId*/, std::shared_ptr<uxas::messages::route::RoutePlan>& /*route*/)
 {
 #ifdef AFRL_INTERNAL_ENABLED
     // override speed as necessary

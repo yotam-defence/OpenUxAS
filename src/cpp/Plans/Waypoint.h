@@ -425,8 +425,8 @@ public:    //constructors
                     n_enWaypointType_t typeWaypoint=waytypeEnroute,
                     int iObjectiveID=-1,
                     bool bResetVehiclePosition=false,
-                    enSensorStates m_sstateSensorState=sstateFrontCamera,
-                    double m_reSegmentTime_sec=0.0
+                    enSensorStates /*m_sstateSensorState*/=sstateFrontCamera,
+                    double /*m_reSegmentTime_sec*/=0.0
                     ) 
     	:CWaypointSmall(posPosition),
 		 m_iID(-1),
@@ -610,7 +610,7 @@ public:    //constructors
         }
     };
 
-    const int64_t dwObjID_IndexToWptID(const int& iObjectiveID, const int& iIndex) const
+    int64_t dwObjID_IndexToWptID(const int& iObjectiveID, const int& iIndex) const
     {
 
         int64_t dwReturn = static_cast<int64_t>((iIndex > 0) ? (iIndex) : (0));

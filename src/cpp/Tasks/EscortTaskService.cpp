@@ -58,12 +58,10 @@ EscortTaskService::~EscortTaskService()
 };
 
 bool
-EscortTaskService::configureDynamicTask(const pugi::xml_node& ndComponent)
+EscortTaskService::configureDynamicTask(const pugi::xml_node& /*ndComponent*/)
 
 {
     std::string strBasePath = m_workDirectoryPath;
-    uint32_t ui32EntityID = m_entityId;
-    uint32_t ui32LmcpMessageSize_max = 100000;
     std::stringstream sstrErrors;
 
     bool isSuccessful(true);
@@ -164,7 +162,7 @@ std::shared_ptr<afrl::cmasi::Location3D> EscortTaskService::calculateTargetLocat
     targetHeading = m_supportedEntityStateLast->getHeading();
     targetSpeed = m_supportedEntityStateLast->getGroundspeed();
 
-    double speed = entityState->getGroundspeed();
+    [[maybe_unused]] double speed = entityState->getGroundspeed();
     if (m_entityConfigurations.find(entityState->getID()) != m_entityConfigurations.end())
     {
         speed = m_entityConfigurations[entityState->getID()]->getNominalSpeed();

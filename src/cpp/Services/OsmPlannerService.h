@@ -360,7 +360,7 @@ public:
 
     astar_goal_visitor(OsmPlannerService::VertexDescriptor_t goal) : m_goal(goal) { }
 
-    void examine_vertex(OsmPlannerService::VertexDescriptor_t u, const OsmPlannerService::Graph_t& g)
+    void examine_vertex(OsmPlannerService::VertexDescriptor_t u, const OsmPlannerService::Graph_t& /*g*/)
     {
         if (u == m_goal)
             throw found_goal();

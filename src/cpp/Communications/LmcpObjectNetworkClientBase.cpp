@@ -164,7 +164,6 @@ bool
 LmcpObjectNetworkClientBase::addSubscriptionAddress(const std::string& address)
 {
     UXAS_LOG_DEBUGGING(m_networkClientTypeName, "::addSubscriptionAddress method START");
-    bool isAdded{false};
     if (m_isThreadStarted)
     {
         if (m_lmcpObjectMessageReceiverPipe.addLmcpObjectSubscriptionAddress(address))

@@ -53,7 +53,7 @@ OverwatchTaskService::~OverwatchTaskService()
 }
 
 bool
-OverwatchTaskService::configureDynamicTask(const pugi::xml_node& ndComponent)
+OverwatchTaskService::configureDynamicTask(const pugi::xml_node& /*ndComponent*/)
 
 {
     std::string strBasePath = m_workDirectoryPath;
@@ -124,7 +124,6 @@ OverwatchTaskService::processRecievedLmcpMessageDynamicTask(std::shared_ptr<avta
         }
     }
   
-    int64_t optionId(TaskOptionClass::m_firstOptionId);
 
     return (false); // always false implies never terminating service from here
 };

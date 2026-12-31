@@ -436,7 +436,7 @@ bool PatternSearchTaskService::isAddDpssSteering(std::shared_ptr<TaskOptionClass
             }
 
 bool PatternSearchTaskService::isCalculatePatternScanRoute_Spiral(std::shared_ptr<TaskOptionClass>& pTaskOptionClass,
-        const std::unique_ptr<uxas::messages::task::SensorFootprint>& sensorFootprint)
+        const std::unique_ptr<uxas::messages::task::SensorFootprint>& /*sensorFootprint*/)
 {
     bool isSuccess(true);
 
@@ -706,9 +706,9 @@ bool PatternSearchTaskService::isCalculatePatternScanRoute_Sector(std::shared_pt
     return (isSuccess);
 }
 
-bool PatternSearchTaskService::isCalculatePatternScanRoute_Sweep(std::shared_ptr<TaskOptionClass>& pTaskOptionClass,
-                                                                 const std::unique_ptr<uxas::messages::task::SensorFootprint>& sensorFootprint,
-                                                                 std::shared_ptr<uxas::messages::route::RoutePlanRequest>& routePlanRequest)
+bool PatternSearchTaskService::isCalculatePatternScanRoute_Sweep(std::shared_ptr<TaskOptionClass>& /*pTaskOptionClass*/,
+                                                                 const std::unique_ptr<uxas::messages::task::SensorFootprint>& /*sensorFootprint*/,
+                                                                 std::shared_ptr<uxas::messages::route::RoutePlanRequest>& /*routePlanRequest*/)
 {
     bool isSuccess(true);
 
@@ -720,8 +720,8 @@ bool PatternSearchTaskService::isCalculatePatternScanRoute_Sweep(std::shared_ptr
     return (isSuccess);
 }
 
-bool PatternSearchTaskService::isProcessTaskImplementationRouteResponse(std::shared_ptr<uxas::messages::task::TaskImplementationResponse>& taskImplementationResponse, std::shared_ptr<TaskOptionClass>& taskOptionClass,
-        int64_t& waypointId, std::shared_ptr<uxas::messages::route::RoutePlan>& route)
+bool PatternSearchTaskService::isProcessTaskImplementationRouteResponse(std::shared_ptr<uxas::messages::task::TaskImplementationResponse>& /*taskImplementationResponse*/, std::shared_ptr<TaskOptionClass>& taskOptionClass,
+        int64_t& /*waypointId*/, std::shared_ptr<uxas::messages::route::RoutePlan>& /*route*/)
 {
 
     auto sensorSteeringSegments = m_optionIdVsSensorSteeringSegments.find(taskOptionClass->m_taskOption->getOptionID());

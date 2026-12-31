@@ -24,7 +24,6 @@ std::string ZmqGenericReceiver::receive() {
         return retVal;
     }
     // NOTE: Logic here does not poll socket for possible messages and will block!
-    bool firstMessagePart = true;
     int more = 1;
     while (more) {
         zmq::message_t msg;

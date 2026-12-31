@@ -31,7 +31,7 @@ int Dpss::StandardWpToUavWp(int standardWp)
     return standardWp;
 }
 
-int Dpss::RoadIndexToClosestStandardWp(int roadIndex, int direction)
+int Dpss::RoadIndexToClosestStandardWp(int roadIndex, int /*direction*/)
 {
     return roadIndex;
 }
@@ -41,31 +41,31 @@ int Dpss::StandardWpToRoadIndex(int standardWp)
     return standardWp;
 }
 
-double Dpss::RoadIndexToNormalizedRoadPos(int roadIndex)
+double Dpss::RoadIndexToNormalizedRoadPos(int /*roadIndex*/)
 {
     return 0.0;
 }
 
-int Dpss::NormalizedRoadPosToClosestRoadIndex(double normalizedRoadPos)
+int Dpss::NormalizedRoadPosToClosestRoadIndex(double /*normalizedRoadPos*/)
 {
     return 0;
 }
 
-double Dpss::NormalizedRoadPosToVehiclePos(xyPoint& p, double normalizedRoadPos, int direction)
+double Dpss::NormalizedRoadPosToVehiclePos(xyPoint& /*p*/, double /*normalizedRoadPos*/, int /*direction*/)
 {
     return 0.0;
 }
 
-double Dpss::VehiclePosToNormalizedRoadPos(xyPoint& vehiclePos)
+double Dpss::VehiclePosToNormalizedRoadPos(xyPoint& /*vehiclePos*/)
 {
     return 0.0;
 }
 
-void Dpss::RoadIndexToVehiclePos(xyPoint& p, int roadIndex, int direction)
+void Dpss::RoadIndexToVehiclePos(xyPoint& /*p*/, int /*roadIndex*/, int /*direction*/)
 {
 }
 
-int Dpss::VehiclePosToRoadIndex(xyPoint& vehiclePos)
+int Dpss::VehiclePosToRoadIndex(xyPoint& /*vehiclePos*/)
 {
     return 0;
 }

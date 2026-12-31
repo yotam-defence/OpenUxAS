@@ -108,7 +108,7 @@ Time::calibrateWithReferenceUtcTimeImpl(int year, int month, int day, int weeks,
     std::tm tmNow;
     gmtime_s(&tmNow, &tmtNow);
 #else
-    std::tm* tmNow = gmtime(&tmtNow);
+    gmtime(&tmtNow);
 #endif
 
     UXAS_LOG_DEBUG_VERBOSE_TIME("Time::calibrateWithReferenceUtcTimeImpl dateTm.tm_year [", dateTm.tm_year, "]");

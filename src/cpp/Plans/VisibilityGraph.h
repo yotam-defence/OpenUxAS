@@ -382,7 +382,7 @@ namespace n_FrameworkLib
             dot_file << "}";
         }
 
-        double dDistanceFromPointToSegment(const CPosition& posPoint, const CPosition& posEndA, const CPosition& posEndB, const double dLengthSegment_m) {
+        double dDistanceFromPointToSegment(const CPosition& posPoint, const CPosition& posEndA, const CPosition& posEndB, [[maybe_unused]] const double dLengthSegment_m) {
             double dDistanceToSegment(0.0);
 
             // from Derek's code

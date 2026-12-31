@@ -77,8 +77,6 @@ RoutePlannerVisibilityService::configure(const pugi::xml_node& ndComponent)
 {
     bool isSucceeded{true};
     std::string strBasePath = m_workDirectoryPath;
-    uint32_t ui32EntityID = m_entityId;
-    uint32_t ui32LmcpMessageSize_max = 100000;
     std::stringstream sstrErrors;
 
     std::string strComponentType = ndComponent.attribute(STRING_XML_TYPE).value();
@@ -102,7 +100,7 @@ RoutePlannerVisibilityService::configure(const pugi::xml_node& ndComponent)
         auto start = std::chrono::system_clock::now();
 
         m_osmBaseVisibilityGraph = std::make_shared<n_FrameworkLib::CVisibilityGraph>();
-        auto errAddPolygon = m_osmBaseVisibilityGraph->errBuildVisibilityGraphWithOsm(osmFileName);
+        [[maybe_unused]] auto errAddPolygon = m_osmBaseVisibilityGraph->errBuildVisibilityGraphWithOsm(osmFileName);
 #ifdef STEVETEST
         if (errAddPolygon == n_FrameworkLib::CVisibilityGraph::errNoError)
         {
@@ -372,7 +370,7 @@ bool RoutePlannerVisibilityService::bProcessOperatingRegion(const std::shared_pt
     return (isSuccess);
 }
 
-bool RoutePlannerVisibilityService::bProcessRouteRequest(const std::shared_ptr<uxas::messages::route::RouteRequest>& routeRequest)
+bool RoutePlannerVisibilityService::bProcessRouteRequest(const std::shared_ptr<uxas::messages::route::RouteRequest>& /*routeRequest*/)
 {
     bool isSuccess(true);
 

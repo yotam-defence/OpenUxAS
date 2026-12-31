@@ -2979,7 +2979,7 @@ namespace VisiLibity
 
 
   void Guards::snap_to_vertices_of(const Environment& environment_temp,
-                   double epsilon)
+                   double /*epsilon*/)
   {
     for(unsigned i=0; i<positions_.size(); i++)
       positions_[i].snap_to_vertices_of(environment_temp);
@@ -2987,7 +2987,7 @@ namespace VisiLibity
 
 
   void Guards::snap_to_vertices_of(const Polygon& polygon_temp,
-                   double epsilon)
+                   double /*epsilon*/)
   {
     for(unsigned i=0; i<positions_.size(); i++)
       positions_[i].snap_to_vertices_of(polygon_temp);
@@ -2995,7 +2995,7 @@ namespace VisiLibity
 
 
   void Guards::snap_to_boundary_of(const Environment& environment_temp,
-                   double epsilon)
+                   double /*epsilon*/)
   {
     for(unsigned i=0; i<positions_.size(); i++)
       positions_[i].snap_to_boundary_of(environment_temp);
@@ -3003,7 +3003,7 @@ namespace VisiLibity
 
 
   void Guards::snap_to_boundary_of(const Polygon& polygon_temp,
-                   double epsilon)
+                   double /*epsilon*/)
   {
     for(unsigned i=0; i<positions_.size(); i++)
       positions_[i].snap_to_boundary_of(polygon_temp);
@@ -3087,7 +3087,7 @@ namespace VisiLibity
   }
 
 
-  void Visibility_Polygon::chop_spikes(const Point& observer,
+  void Visibility_Polygon::chop_spikes(const Point& /*observer*/,
                        double epsilon)
   {    
     std::set<Point> spike_tips;

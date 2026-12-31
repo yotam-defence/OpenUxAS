@@ -51,7 +51,7 @@ namespace n_FrameworkLib
 /****************************************************/
 /*        Constructors                                 */
 /****************************************************/
-CGrid::CGrid(const CGrid& grid) :
+CGrid::CGrid(const CGrid& /*grid*/) :
 //VGrid(0), 
 //Index(0),
 //UpperBound(0),
@@ -433,7 +433,7 @@ CGrid::~CGrid()
 #endif
 }
 
-void CGrid::Setup_Corner_Value(stringstream &sstrErrorMessage)  {
+void CGrid::Setup_Corner_Value([[maybe_unused]] stringstream &sstrErrorMessage)  {
 #if DEBUG_FLAG==1
     if (METHOD_DEBUG)
         cout << "Cgrid Setup_Corner_Value() Method\n";
@@ -522,7 +522,7 @@ void CGrid::Print() {
     }
 }
 
-bool CGrid::Setup_GridData(Cell &Cur_Cell, double xa, double ya, double xb, double yb, CPosition &vtxa, CPosition &vtxb, stringstream &sstrErrorMessage) {
+bool CGrid::Setup_GridData(Cell &Cur_Cell, double xa, double ya, double xb, double yb, CPosition &vtxa, CPosition &vtxb, [[maybe_unused]] stringstream &sstrErrorMessage) {
 #if DEBUG_FLAG==1
     cout << "Cgrid Setup_GRidData() Method\n";
     sstrErrorMessage << "Inside Method Setup_GridData\n";
@@ -590,7 +590,7 @@ bool CGrid::Setup_GridData(Cell &Cur_Cell, double xa, double ya, double xb, doub
 }
 
 
-bool CGrid::InPolygon(double x, double y, double z, const CPosition &min, stringstream &sstrErrorMessage) {
+bool CGrid::InPolygon(double x, double y, double /*z*/, const CPosition &min, stringstream &sstrErrorMessage) {
     
 #if DEBUG_FLAG==1
     cout << "Cgrid InPolygon() Method\n";

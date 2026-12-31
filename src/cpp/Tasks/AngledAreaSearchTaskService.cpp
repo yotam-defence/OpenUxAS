@@ -57,8 +57,6 @@ AngledAreaSearchTaskService::configureTask(const pugi::xml_node& ndComponent)
 
 {
     std::string strBasePath = m_workDirectoryPath;
-    uint32_t ui32EntityID = m_entityId;
-    uint32_t ui32LmcpMessageSize_max = 100000;
     std::stringstream sstrErrors;
 
     bool isSuccessful(true);
@@ -253,7 +251,6 @@ AngledAreaSearchTaskService::processReceivedLmcpMessageTask(std::shared_ptr<avta
 
 void AngledAreaSearchTaskService::buildTaskPlanOptions()
 {
-    bool isSuccessful{ true };
     
     // constructs four task option for each vehicle
     
@@ -685,7 +682,7 @@ bool AngledAreaSearchTaskService::isCalculateRasterScanRoute(std::shared_ptr<Tas
 }
 
 
-void AngledAreaSearchTaskService::activeEntityState(const std::shared_ptr<afrl::cmasi::EntityState>& entityState)
+void AngledAreaSearchTaskService::activeEntityState([[maybe_unused]] const std::shared_ptr<afrl::cmasi::EntityState>& entityState)
 {
 
 #ifdef STEVETEST
