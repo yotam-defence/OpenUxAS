@@ -72,7 +72,9 @@ class UxasLMCP(spec('common')):
             install_dir=self.build_space.build_dir)
 
         if self.language == 'cpp':
+            # The generated Makefile selects an older standard than UxAS uses
             self.shell('make', '-j%s' % self.jobs,
+                       'COMOPTS=-fPIC -std=c++20 -Wall',
                        cwd=self.build_space.build_dir)
             mkdir(self.lib_dir)
             cp(os.path.join(self.build_space.build_dir, '*.a'),
