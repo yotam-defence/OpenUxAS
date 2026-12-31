@@ -149,7 +149,7 @@ bool EscortTaskService::processRecievedLmcpMessageDynamicTask(std::shared_ptr<av
 }
 
 
-std::shared_ptr<afrl::cmasi::Location3D> EscortTaskService::calculateTargetLocation(const std::shared_ptr<afrl::cmasi::EntityState> entityState)
+std::shared_ptr<afrl::cmasi::Location3D> EscortTaskService::calculateTargetLocation(const std::shared_ptr<afrl::cmasi::EntityState> /*entityState*/)
 {
     std::shared_ptr<afrl::cmasi::Location3D> targetLocation;
     if (!m_supportedEntityStateLast) {
@@ -161,12 +161,6 @@ std::shared_ptr<afrl::cmasi::Location3D> EscortTaskService::calculateTargetLocat
     targetLocation.reset(m_supportedEntityStateLast->getLocation()->clone());
     targetHeading = m_supportedEntityStateLast->getHeading();
     targetSpeed = m_supportedEntityStateLast->getGroundspeed();
-
-    [[maybe_unused]] double speed = entityState->getGroundspeed();
-    if (m_entityConfigurations.find(entityState->getID()) != m_entityConfigurations.end())
-    {
-        speed = m_entityConfigurations[entityState->getID()]->getNominalSpeed();
-    }
 
     CalculateTargetPoint(targetLocation, targetHeading, targetSpeed, m_escortTask);
     return targetLocation;

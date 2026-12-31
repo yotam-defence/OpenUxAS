@@ -115,14 +115,12 @@ ZeroMqAddressedAttributedMessageTcpReceiverSender::getNextMessage()
                 UXAS_LOG_DEBUG_VERBOSE("ZeroMqAddressedAttributedMessageTcpReceiverSender::getNextMessage zero-length data frame indicating client connect/disconnect");
 
                 // if the identityFrame is already in the client list, assume this is a disconnect and remove from client list
-                [[maybe_unused]] size_t clientindex = 0;
                 bool alreadyconnected = false;
                 for(size_t k=0; k<m_clients.size(); k++)
                 {
                     if(zframe_eq(m_clients.at(k),identityFrame))
                     {
                         alreadyconnected = true;
-                        clientindex = k;
                         break;
                     }
                 }

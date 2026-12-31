@@ -1051,11 +1051,6 @@ bool OsmPlannerService::isBuildRoadGraphWithOsm(const std::string & osmFile)
             std::unordered_set<int64_t> planningNodeIds;
             int32_t planinngIndex(0); // an index based on the order of the node selected for planning
 
-            double northMax_m((std::numeric_limits<double>::min)()); //find the bounding box
-            double northMin_m((std::numeric_limits<double>::max)()); //find the bounding box
-            double eastMax_m((std::numeric_limits<double>::min)()); //find the bounding box
-            double eastMin_m((std::numeric_limits<double>::max)()); //find the bounding box
-
             for (pugi::xml_node ndCurrent = osmMap.child("node"); ndCurrent; ndCurrent = ndCurrent.next_sibling("node"))
             {
                 //<node id="196779277" visible="true" version="2" changeset="2671787" timestamp="2009-09-29T01:02:14Z" user="woodpeck_fixbot" uid="147510" lat="39.9389700" lon="-83.8455730"/>
@@ -1086,10 +1081,6 @@ bool OsmPlannerService::isBuildRoadGraphWithOsm(const std::string & osmFile)
                                 {
                                     double lon = ndCurrent.attribute("lon").as_double() * n_Const::c_Convert::dDegreesToRadians();
                                     auto newNode = std::unique_ptr<n_FrameworkLib::CPosition>(new n_FrameworkLib::CPosition(lat, lon, 0.0, m_flatEarth));
-                                    northMax_m = (newNode->m_north_m > northMax_m) ? (newNode->m_north_m) : (northMax_m);
-                                    northMin_m = (newNode->m_north_m < northMin_m) ? (newNode->m_north_m) : (northMin_m);
-                                    eastMax_m = (newNode->m_east_m > eastMax_m) ? (newNode->m_east_m) : (eastMax_m);
-                                    eastMin_m = (newNode->m_east_m < eastMin_m) ? (newNode->m_east_m) : (eastMin_m);
                                     m_idVsNode->insert(std::make_pair(nodeId, std::move(newNode)));
                                 }
                                 else //if (!ndCurrent.attribute("lon").empty())
@@ -1111,8 +1102,6 @@ bool OsmPlannerService::isBuildRoadGraphWithOsm(const std::string & osmFile)
             } //ffor (pugi::xml_node ndCurrent = osmMap.child("node"); ndCurrent; ndCurrent = ndCurr ... 
 
             // build map of cells
-            [[maybe_unused]] int32_t extentNorth_m = static_cast<int32_t> (std::abs(std::round(northMax_m - northMin_m)));
-            [[maybe_unused]] int32_t extentEast_m = static_cast<int32_t> (std::abs(std::round(eastMax_m - eastMin_m)));
 
             if (isSuccess)
             {
@@ -1650,7 +1639,6 @@ bool OsmPlannerService::isExamineCellsInSquare(const n_FrameworkLib::CPosition& 
         }
         // west to east cells
         int32_t localEastStart = eastStart + 1; //already checked the corners, so add 1
-        [[maybe_unused]] int32_t localEastEnd = eastEnd - 1; //already checked the corners, so subtract 1 (NOTE: the loop below tests eastEnd, not this)
         while ((localEastStart <= eastEnd))
         {
             // north side of square
