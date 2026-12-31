@@ -16,7 +16,7 @@ std::string
 s_recv(zmq::socket_t & socket) {
 
     zmq::message_t message;
-    socket.recv(&message);
+    static_cast<void>(socket.recv(message, zmq::recv_flags::none));
 
     return std::string(static_cast<char*> (message.data()), message.size());
 }
@@ -24,8 +24,8 @@ s_recv(zmq::socket_t & socket) {
 size_t
 s_recv(zmq::socket_t & socket, void *buf_, size_t len_, int flags_)
 {
-    int nbytes = socket.recv(buf_, len_, flags_);
-    return(nbytes);
+    auto result = socket.recv(zmq::mutable_buffer(buf_, len_), static_cast<zmq::recv_flags>(flags_));
+    return result ? result->untruncated_size : 0;
 }
 
 bool
@@ -34,7 +34,7 @@ s_send(zmq::socket_t & socket, const std::string & string) {
     zmq::message_t message(string.size());
     memcpy(message.data(), string.data(), string.size());
 
-    bool rc = socket.send(message);
+    bool rc = socket.send(message, zmq::send_flags::none).has_value();
     return (rc);
 }
 
@@ -44,7 +44,7 @@ s_sendmore(zmq::socket_t & socket, const std::string & string) {
     zmq::message_t message(string.size());
     memcpy(message.data(), string.data(), string.size());
 
-    bool rc = socket.send(message, ZMQ_SNDMORE);
+    bool rc = socket.send(message, zmq::send_flags::sndmore).has_value();
     return (rc);
 }
 

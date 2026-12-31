@@ -34,7 +34,7 @@ ZeroMqAddressStringReceiver::getNextAddress()
             { *m_zmqSocket, 0, ZMQ_POLLIN, 0},
         };
 
-        zmq::poll(&pollItems[0], 1, uxas::common::ConfigurationManager::getZeroMqReceiveSocketPollWaitTime_ms()); // wait time units are milliseconds
+        zmq::poll(&pollItems[0], 1, std::chrono::milliseconds(uxas::common::ConfigurationManager::getZeroMqReceiveSocketPollWaitTime_ms())); // wait time units are milliseconds
         if (pollItems[0].revents & ZMQ_POLLIN)
         {
             if (m_isTcpStream)

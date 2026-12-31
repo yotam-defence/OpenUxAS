@@ -111,7 +111,7 @@ ZeroMqAddressedAttributedMessageSender::sendAddressedAttributedMessage(std::uniq
                 {
                     memset(id, 0, 256);
                     idSize = 256;
-                    m_zmqSocket->getsockopt(ZMQ_IDENTITY, id, &idSize);
+                    idSize = m_zmqSocket->get(zmq::sockopt::routing_id, zmq::buffer(id, idSize));
                 }
                 zmq_send(*m_zmqSocket, id, idSize, ZMQ_SNDMORE);
 

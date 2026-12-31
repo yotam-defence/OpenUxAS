@@ -87,9 +87,9 @@ ZeroMqFabric::createSocket(const ZeroMqSocketConfiguration& socketConfiguration)
         zmqSocket->connect(socketConfiguration.m_socketAddress.c_str());
     }
     UXAS_LOG_DEBUGGING("ZeroMqFabric::createSocket setting RCV high-water mark for socket to ", socketConfiguration.m_receiveHighWaterMark);
-    zmqSocket->setsockopt(ZMQ_RCVHWM, &socketConfiguration.m_receiveHighWaterMark, sizeof (socketConfiguration.m_receiveHighWaterMark));
+    zmqSocket->set(zmq::sockopt::rcvhwm, socketConfiguration.m_receiveHighWaterMark);
     UXAS_LOG_DEBUGGING("ZeroMqFabric::createSocket setting SEND high-water mark for socket to ", socketConfiguration.m_sendHighWaterMark);
-    zmqSocket->setsockopt(ZMQ_SNDHWM, &socketConfiguration.m_sendHighWaterMark, sizeof (socketConfiguration.m_sendHighWaterMark));
+    zmqSocket->set(zmq::sockopt::sndhwm, socketConfiguration.m_sendHighWaterMark);
     UXAS_LOG_DEBUGGING("ZeroMqFabric::createSocket method END");
     return (zmqSocket);
 };

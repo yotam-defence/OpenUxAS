@@ -171,7 +171,7 @@ ImpactSubscribePushBridge::initialize()
     // loop through m_externalSubscriptionAddresses and subscribe following IMPACT message addressing
     for (auto externalSubscription : m_externalSubscriptionAddresses)
     {
-        subscriber->setsockopt(ZMQ_SUBSCRIBE, externalSubscription.c_str(), externalSubscription.size());
+        subscriber->set(zmq::sockopt::subscribe, externalSubscription);
     }
 
     UXAS_LOG_INFORM(s_typeName(), "::initialize succeeded");

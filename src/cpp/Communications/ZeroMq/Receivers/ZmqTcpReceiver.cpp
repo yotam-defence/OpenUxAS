@@ -29,13 +29,12 @@ std::string ZmqTcpReceiver::receive() {
     }
 
     int more = 0;
-    size_t moreSize = sizeof(more);
     std::vector<uint8_t> routeId;
     zmq::message_t msg;
     
-    m_socket->getRawZmqSocket()->recv(&msg);
+    static_cast<void>(m_socket->getRawZmqSocket()->recv(msg, zmq::recv_flags::none));
     // Expect more message contents ONLY after initial routingID data
-    m_socket->getRawZmqSocket()->getsockopt(ZMQ_RCVMORE, &more, &moreSize);
+    more = m_socket->getRawZmqSocket()->get(zmq::sockopt::rcvmore);
     if (!more) {
         UXAS_LOG_ERROR(typeid(this).name(),"::",__func__,"Unexpected message received from TCP socket!");
     } else {
@@ -44,7 +43,7 @@ std::string ZmqTcpReceiver::receive() {
         auto dataPtr = static_cast<uint8_t*>(msg.data());
         routeId = std::vector<uint8_t>{dataPtr, dataPtr + msg.size()};
         // Get payload data
-        m_socket->getRawZmqSocket()->recv(&dataMsg);
+        static_cast<void>(m_socket->getRawZmqSocket()->recv(dataMsg, zmq::recv_flags::none));
 
         if (dataMsg.size() == 0) {
             // Received a blank message which indicates this client is attempting connect/disconnect, add/erase

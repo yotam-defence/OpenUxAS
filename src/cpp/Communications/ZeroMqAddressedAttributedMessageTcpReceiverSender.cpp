@@ -71,7 +71,7 @@ ZeroMqAddressedAttributedMessageTcpReceiverSender::getNextMessage()
     // indefinitely until a requested event has occurred on at least one
     // zmq_pollitem_t. The resolution of timeout is 1 millisecond.
     std::lock_guard<std::mutex> lock(m_data_guard);
-    zmq::poll(&pollItems[0], 1, uxas::common::ConfigurationManager::getZeroMqReceiveSocketPollWaitTime_ms()); // wait time units are milliseconds
+    zmq::poll(&pollItems[0], 1, std::chrono::milliseconds(uxas::common::ConfigurationManager::getZeroMqReceiveSocketPollWaitTime_ms())); // wait time units are milliseconds
     if (pollItems[0].revents & ZMQ_POLLIN)
     {
         try
@@ -244,7 +244,7 @@ ZeroMqAddressedAttributedMessageTcpReceiverSender::sendAddressedAttributedMessag
         {
             // force identity to server id according to http://api.zeromq.org/4-1:zmq-socket
             memset(serverid, 0, 256);
-            m_zmqSocket->getsockopt(ZMQ_IDENTITY, serverid, &serveridsize);
+            serveridsize = m_zmqSocket->get(zmq::sockopt::routing_id, zmq::buffer(serverid, serveridsize));
 
             zmq_send(*m_zmqSocket, serverid, serveridsize, ZMQ_SNDMORE);
             UXAS_LOG_DEBUG_VERBOSE("ZeroMqAddressedAttributedMessageTcpReceiverSender::sendAddressedAttributedMessage BEFORE sending TCP stream single-part message");

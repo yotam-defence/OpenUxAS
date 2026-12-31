@@ -14,12 +14,12 @@ namespace uxas {
 namespace communications {
 
 ZmqSocketBase::ZmqSocketBase(InitializerPtr initializer, zmq::socket_type socketType) 
-    : m_socketType{static_cast<int32_t>(socketType)}, m_initializer{initializer} {}
+    : m_initializer{initializer}, m_socketType{static_cast<int32_t>(socketType)} {}
 
 ZmqSocketBase::~ZmqSocketBase() {
     if (m_socket) {
         // Set to NO linger, socket will immediately close and discard pending messages.
-        m_socket->setsockopt<uint32_t>(ZMQ_LINGER,0);
+        m_socket->set(zmq::sockopt::linger, 0);
         m_socket->close();
     }
 }
@@ -29,8 +29,7 @@ bool ZmqSocketBase::initialize(const std::string& address, bool isServer) {
     m_isServer = isServer;
     if (m_initializer->initialize(m_socket, address, m_socketType, m_isServer)) {
         uint8_t buffer[256];
-        std::size_t bufferSize{256};
-        m_socket->getsockopt(ZMQ_ROUTING_ID, buffer, &bufferSize);
+        std::size_t bufferSize = m_socket->get(zmq::sockopt::routing_id, zmq::buffer(buffer));
         m_routingId = std::vector<uint8_t>{buffer, buffer + bufferSize};
         return true;
     } else {

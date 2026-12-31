@@ -54,7 +54,7 @@ ZeroMqAddressedAttributedMessageReceiver::getNextMessage()
         // immediately. If the value of timeout is -1, zmq_poll() shall block 
         // indefinitely until a requested event has occurred on at least one 
         // zmq_pollitem_t. The resolution of timeout is 1 millisecond.
-        zmq::poll(&pollItems[0], 1, uxas::common::ConfigurationManager::getZeroMqReceiveSocketPollWaitTime_ms()); // wait time units are milliseconds
+        zmq::poll(&pollItems[0], 1, std::chrono::milliseconds(uxas::common::ConfigurationManager::getZeroMqReceiveSocketPollWaitTime_ms())); // wait time units are milliseconds
         if (pollItems[0].revents & ZMQ_POLLIN)
         {
             if (m_isTcpStream) // only used for bridging to other entities
