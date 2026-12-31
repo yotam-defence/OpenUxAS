@@ -15,6 +15,11 @@
 
 set(UXAS_SRC_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
 
+# Directory scope, so third-party dependencies are not affected.
+if(ENABLE_WARNINGS)
+    add_compile_options(-Wall -Wextra)
+endif()
+
 # ============================================================================
 # uxas_common_includes -- flat include path umbrella (INTERFACE)
 # ============================================================================

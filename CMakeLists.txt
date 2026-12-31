@@ -30,12 +30,8 @@ set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 # ---- Optional flags carried over from the old Makefile ---------------------
-option(ENABLE_WARNINGS  "Enable -Wall for the build"                    OFF)
+option(ENABLE_WARNINGS  "Enable -Wall -Wextra for UxAS and LMCP code"     ON)
 option(ENABLE_COVERAGE  "Build with gcov instrumentation (GCOV_MODE=1)" OFF)
-
-if(ENABLE_WARNINGS)
-    add_compile_options(-Wall)
-endif()
 
 if(ENABLE_COVERAGE)
     add_compile_options(-fprofile-arcs -ftest-coverage)
