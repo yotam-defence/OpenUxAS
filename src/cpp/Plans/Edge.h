@@ -77,7 +77,7 @@ public:    //constructors/destructors
         iGetLength() = rhs.iGetLength();
     };
 
-    bool operator ==(const CEdge& rhs)
+    bool operator ==(const CEdge& rhs) const
     {
         return((first == rhs.first)&&(second == rhs.second));
     };

@@ -213,7 +213,7 @@ ZeroMqAddressedAttributedMessageTcpReceiverSender::sendMessage(const std::string
     std::unique_ptr<uxas::communications::data::AddressedAttributedMessage> message
             = std::make_unique<uxas::communications::data::AddressedAttributedMessage>();
     message->setAddressAttributesAndPayload(address, contentType, descriptor, m_sourceGroup,
-                                           m_entityIdString, m_serviceIdString, std::move(payload));
+                                           m_entityIdString, m_serviceIdString, payload);
     sendAddressedAttributedMessage(std::move(message));
 };
 

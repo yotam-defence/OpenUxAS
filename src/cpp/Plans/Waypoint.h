@@ -74,7 +74,7 @@ public:    //constructors
     virtual ~CDataPoint(){};
 
     //copy constructor
-    CDataPoint(const CDataPoint& rhs)
+    CDataPoint(const CDataPoint& rhs) : CPosition()
     {
         reGetTime() = rhs.reGetTime();
         m_north_m = rhs.m_north_m;
@@ -456,7 +456,7 @@ public:    //constructors
     {
     };
 
-    CWaypoint(const CWaypoint& rhs)
+    CWaypoint(const CWaypoint& rhs) : CWaypointSmall()
     {
         operator=(rhs);
     };

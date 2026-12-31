@@ -311,7 +311,7 @@ namespace n_FrameworkLib
         : m_iID(iID),
         m_typPositionType(typPositionType) { };
 
-        rasCPositionID(const rasCPositionID& rhs) {
+        rasCPositionID(const rasCPositionID& rhs) : CPosition() {
             CPosition::operator=(rhs);
             iGetID() = rhs.iGetID();
             typGetPositionType() = rhs.typGetPositionType();

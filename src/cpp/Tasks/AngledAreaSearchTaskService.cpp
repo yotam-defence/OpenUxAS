@@ -110,7 +110,7 @@ AngledAreaSearchTaskService::configureTask(const pugi::xml_node& ndComponent)
         }
     }
 
-    if (lane_spacing_min_m > 0 ^ lane_spacing_max_m > 0)
+    if ((lane_spacing_min_m > 0) ^ (lane_spacing_max_m > 0))
     {
         UXAS_LOG_WARN("Lane spacing min and max not both positive");
     }

@@ -46,7 +46,7 @@ public:    //CONSTRUCTOR/DESTRUCTORS/OPERATOR=
 
     ~CTrajectoryParametersEnd(){};
 
-    CTrajectoryParametersEnd(const CTrajectoryParametersEnd& rhs)
+    CTrajectoryParametersEnd(const CTrajectoryParametersEnd& rhs) : CBaseObject()
     {
         operator =(rhs);
     }
