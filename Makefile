@@ -50,16 +50,7 @@ SOURCE_DIRS:=$(SOURCE_DIR)/Communications \
 CXX=$(ANODENV)g++
 
 # Default C++ compilation flags
-CXX_FLAGS:=-fPIC -std=c++11
-
-# Note: we suppress boost deprecation warnings because they are triggering only
-#       on boost-internal headers.
-CXX_FLAGS+=-DBOOST_ALLOW_DEPRECATED_HEADERS
-
-# Note: also suppress the warning about geometry needing C++14. This means we
-#       need to change language versions if we update boost or we don't update
-#       boost
-CXX_FLAGS+=-DBOOST_GEOMETRY_DISABLE_DEPRECATED_03_WARNING
+CXX_FLAGS:=-fPIC -std=c++20
 
 # Enable all warnings
 ifeq ($(ENABLE_WARNINGS),true)
@@ -73,12 +64,12 @@ endif
 
 # Linker flags
 ifeq ($(PLATFORM),linux)
-    LINKER_FLAGS:=-std=c++11 -llmcp -lzyre -lpugixml -lboost_filesystem \
--lboost_regex -lboost_date_time -lboost_system -lSQLiteCpp -lsqlite3 \
+    LINKER_FLAGS:=-std=c++20 -llmcp -lzyre -lpugixml \
+-lboost_regex -lboost_date_time -lSQLiteCpp -lsqlite3 \
 -lczmq -luuid -lserial -lzmq -ldl -lpthread -static-libstdc++ -static-libgcc
 else
-    LINKER_FLAGS:=-std=c++11 -llmcp -lzyre -lpugixml -lboost_filesystem \
--lboost_regex -lboost_date_time -lboost_system -lSQLiteCpp -lsqlite3 \
+    LINKER_FLAGS:=-std=c++20 -llmcp -lzyre -lpugixml \
+-lboost_regex -lboost_date_time -lSQLiteCpp -lsqlite3 \
 -lczmq -lserial -lzmq -ldl -lpthread
 endif
 

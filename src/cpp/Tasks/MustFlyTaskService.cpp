@@ -49,7 +49,7 @@ MustFlyTaskService::MustFlyTaskService()
 
 MustFlyTaskService::~MustFlyTaskService() {}
 
-bool MustFlyTaskService::configureTask(const pugi::xml_node& ndComponent)
+bool MustFlyTaskService::configureTask(const pugi::xml_node& /*ndComponent*/)
 {
     m_mustFlyTask = std::dynamic_pointer_cast<afrl::cmasi::MustFlyTask>(m_task);
     if (!m_mustFlyTask)
@@ -132,8 +132,8 @@ void MustFlyTaskService::buildTaskPlanOptions()
 }
 
 bool MustFlyTaskService::isProcessTaskImplementationRouteResponse(std::shared_ptr<uxas::messages::task::TaskImplementationResponse>& taskImplementationResponse,
-    std::shared_ptr<TaskOptionClass>& taskOptionClass,
-    int64_t& waypointId, std::shared_ptr<uxas::messages::route::RoutePlan>& route)
+    std::shared_ptr<TaskOptionClass>& /*taskOptionClass*/,
+    int64_t& /*waypointId*/, std::shared_ptr<uxas::messages::route::RoutePlan>& /*route*/)
 {
     // make sure altitude matches must fly altitude
     auto mustfly = std::dynamic_pointer_cast<afrl::cmasi::MustFlyTask>(m_task);

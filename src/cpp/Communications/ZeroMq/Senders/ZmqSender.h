@@ -54,7 +54,7 @@ public:
      */
     virtual void send(Msg msg) override {
         if (m_socket && m_socket->getRawZmqSocket()) {
-            m_socket->getRawZmqSocket()->send(msg.begin(), msg.end(), 0);
+            m_socket->getRawZmqSocket()->send(zmq::message_t(msg.begin(), msg.end()), zmq::send_flags::none);
         }
     }
 

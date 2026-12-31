@@ -67,7 +67,7 @@ MultiVehicleWatchTaskService::~MultiVehicleWatchTaskService()
 };
 
 bool
-MultiVehicleWatchTaskService::configureTask(const pugi::xml_node& ndComponent)
+MultiVehicleWatchTaskService::configureTask(const pugi::xml_node& /*ndComponent*/)
 
 {
     std::string strBasePath = m_workDirectoryPath;

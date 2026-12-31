@@ -28,7 +28,7 @@ ZeroMqReceiverBase::~ZeroMqReceiverBase()
     uint32_t lingerDuration_ms(0);
     if (m_zmqSocket)
     {
-        m_zmqSocket->setsockopt(ZMQ_LINGER, &lingerDuration_ms, sizeof(lingerDuration_ms));
+        m_zmqSocket->set(zmq::sockopt::linger, static_cast<int>(lingerDuration_ms));
         std::this_thread::sleep_for(std::chrono::milliseconds(10));
         m_zmqSocket->close();
         std::this_thread::sleep_for(std::chrono::milliseconds(50));
@@ -64,7 +64,7 @@ ZeroMqReceiverBase::addSubscriptionAddressToSocket(const std::string& address)
     bool isAdded(false);
     if (m_zeroMqSocketConfiguration.m_zmqSocketType == ZMQ_SUB)
     {
-        m_zmqSocket->setsockopt(ZMQ_SUBSCRIBE, address.c_str(), address.size());
+        m_zmqSocket->set(zmq::sockopt::subscribe, address);
         isAdded = true;
     }
     return (isAdded);
@@ -76,7 +76,7 @@ ZeroMqReceiverBase::removeSubscriptionAddressFromSocket(const std::string& addre
     bool isRemoved(false);
     if (m_zeroMqSocketConfiguration.m_zmqSocketType == ZMQ_SUB)
     {
-        m_zmqSocket->setsockopt(ZMQ_UNSUBSCRIBE, address.c_str(), address.size());
+        m_zmqSocket->set(zmq::sockopt::unsubscribe, address);
         isRemoved = true;
     }
     return (isRemoved);

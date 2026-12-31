@@ -99,17 +99,10 @@ Time::calibrateWithReferenceUtcTimeImpl(int year, int month, int day, int weeks,
             (std::chrono::system_clock::now().time_since_epoch()).count();
     UXAS_LOG_DEBUG_VERBOSE_TIME("Time::calibrateWithReferenceUtcTimeImpl nowTimeSinceEpoch_ms [", nowTimeSinceEpoch_ms, "]");
 
-    std::tm dateTm = {0};
+    std::tm dateTm = {};
     dateTm.tm_isdst = -1;
 
     dateTm.tm_year = year - 1900; // year since 1900
-    std::time_t tmtNow = std::time(nullptr);
-#ifdef _WIN32
-    std::tm tmNow;
-    gmtime_s(&tmNow, &tmtNow);
-#else
-    std::tm* tmNow = gmtime(&tmtNow);
-#endif
 
     UXAS_LOG_DEBUG_VERBOSE_TIME("Time::calibrateWithReferenceUtcTimeImpl dateTm.tm_year [", dateTm.tm_year, "]");
 

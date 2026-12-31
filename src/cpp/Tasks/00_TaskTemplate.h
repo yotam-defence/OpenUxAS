@@ -42,7 +42,7 @@ namespace task
  * "UXAS_00_SERVICE_TEMPLATE_H" to match the new service name</li>
  * <li> include the new service header file in 00_ServiceList.h</li>
  * <li> add a dummy instance of the new service in 00_ServiceList.h, e.g.
- * {auto svc = uxas::stduxas::make_unique<uxas::service::MyNewService>();} 
+ * {auto svc = std::make_unique<uxas::service::MyNewService>();} 
  * Note: this is required to register the new service when starting UxAS</li>
  *  
  * </ul> @n
@@ -142,7 +142,7 @@ private:
     
     bool processReceivedLmcpMessageTask(std::shared_ptr<avtas::lmcp::Object>& receivedLmcpObject) override;
 
-    void activeEntityState(const std::shared_ptr<afrl::cmasi::EntityState>& entityState)override { };
+    void activeEntityState([[maybe_unused]] const std::shared_ptr<afrl::cmasi::EntityState>& entityState)override { };
 
     void buildTaskPlanOptions()override { };
 

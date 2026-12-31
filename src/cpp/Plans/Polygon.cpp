@@ -121,7 +121,7 @@ void CPolygon::GridTest(double x, double y, double z,V_POSITION_t& vposVertexCon
 /****************************************************/
 /*        Is it in Polygon using Grid Test            */
 /****************************************************/
-inline bool CPolygon::PointInBoundingBox(double x, double y, double z, stringstream &sstrErrorMessage) {
+inline bool CPolygon::PointInBoundingBox(double x, double y, double /*z*/, stringstream &/*sstrErrorMessage*/) {
 #if DEBUG_FLAG==1
     cout << "CPolygon PointInBoundingBox() Method\n";
 #endif

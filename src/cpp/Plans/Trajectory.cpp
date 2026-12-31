@@ -512,7 +512,7 @@ double CTrajectory::dLengthenPath(CTrajectoryParameters& cTrajectoryParameters,
     dDistanceLoiter = (dDistanceLoiter>0.0)?(dDistanceLoiter):(0.0);
 
     double dAngleLoiter(0.0);
-    dAngleLoiter = turndirLoiterDirection*dDistanceLoiter/dRadiusLoiter_m;
+    dAngleLoiter = static_cast<double>(turndirLoiterDirection)*dDistanceLoiter/dRadiusLoiter_m;
 
 #ifdef TODO_CONSTRAIN_FINAL_ANGLE
             //calculate closest final heading for desired time
@@ -530,7 +530,7 @@ double CTrajectory::dLengthenPath(CTrajectoryParameters& cTrajectoryParameters,
             }
 #endif        //TODO_CONSTRAIN_FINAL_ANGLE
 
-    double dAngleLoiterIncrement = turndirLoiterDirection*dGetAngleLoiterIncrement_rad();
+    double dAngleLoiterIncrement = static_cast<double>(turndirLoiterDirection)*dGetAngleLoiterIncrement_rad();
     
     // add a waypoint evey "dGetAngleLoiterIncrement_rad()" radians along the loiter circle
     double dDistanceLoiterSegment = dGetAngleLoiterIncrement_rad()*dRadiusLoiter_m;
@@ -566,7 +566,7 @@ double CTrajectory::dLengthenPath(CTrajectoryParameters& cTrajectoryParameters,
     double dSegmentTime_sec = (cTrajectoryParameters.dGetSpeed_mps()<=0.0)?(std::numeric_limits<double>::max()):(dDistanceToFinalLeg/cTrajectoryParameters.dGetSpeed_mps());
     assignMinimum.vwayGetWaypoints().back().reGetSegmentTime() = dSegmentTime_sec;
 
-    double dAngleStandOff_rad = dAnglePointLoiterFinal_rad + (turndirLoiterDirection*dAngleStandOffRelative_rad);
+    double dAngleStandOff_rad = dAnglePointLoiterFinal_rad + (static_cast<double>(turndirLoiterDirection)*dAngleStandOffRelative_rad);
 
     posTemp.m_north_m = dStandoff_m*sin(dAngleStandOff_rad);
     posTemp.m_east_m = dStandoff_m*cos(dAngleStandOff_rad);
@@ -1055,7 +1055,7 @@ double CTrajectory::dCalculateTrajectoryDubins(CAssignment& assignMinimum,
                                                       const double& dTurnRadius_m,
                                                       const double& dCommandSpeed_mps,
                                                       const double& dMinimumWaypointSeparation_m,
-                                                      const double& dObjectID)
+                                                      const double& /*dObjectID*/)
 {
 
     //  This function calculates the minimum path between two points

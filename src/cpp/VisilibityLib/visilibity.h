@@ -1640,8 +1640,8 @@ namespace VisiLibity
      * \todo  finish this
      */
     std::vector<Polygon> compute_partition_cells( std::vector<Line_Segment> 
-                          partition_inducing_segments,
-                          double epsilon=0.0 )
+                          /*partition_inducing_segments*/,
+                          double /*epsilon*/=0.0 )
     {
       std::vector<Polygon> cells;
       return cells;

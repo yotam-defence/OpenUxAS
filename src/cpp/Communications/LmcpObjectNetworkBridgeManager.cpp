@@ -17,7 +17,7 @@
 #include "UxAS_ConfigurationManager.h"
 #include "Constants/UxAS_String.h"
 #include "UxAS_Log.h"
-#include "stdUniquePtr.h"
+#include <memory>
 #include "LmcpObjectNetworkSerialBridge.h"
 #include "ImpactSubscribePushBridge.h"
 
@@ -55,7 +55,7 @@ LmcpObjectNetworkBridgeManager::terminateAllBridges()
             UXAS_LOG_INFORM(s_typeName(), "::terminateAllBridges sending [", uxas::messages::uxnative::KillService::TypeName, "] message to ", svcIt->second->m_networkClientTypeName, " having entity ID [", svcIt->second->m_entityId, "] and network ID [", svcIt->second->m_networkId, "]");
 
             std::cout << std::endl << s_typeName() << "::terminateAllBridges sending [" << uxas::messages::uxnative::KillService::TypeName << "] message to " << svcIt->second->m_networkClientTypeName << " having entity ID [" << svcIt->second->m_entityId << "] and network ID [" << svcIt->second->m_networkId << "]" << std::endl;
-            auto killService = uxas::stduxas::make_unique<uxas::messages::uxnative::KillService>();
+            auto killService = std::make_unique<uxas::messages::uxnative::KillService>();
             killService->setServiceID(svcIt->second->m_networkId);
             uxas::service::ServiceManager::getInstance().sendLmcpObjectLimitedCastMessage(LmcpObjectNetworkClientBase::getNetworkClientUnicastAddress(svcIt->second->m_entityId, svcIt->second->m_networkId), std::move(killService));
         }
@@ -183,27 +183,27 @@ LmcpObjectNetworkBridgeManager::createBridge(const pugi::xml_node& bridgeXmlNode
         std::unique_ptr<LmcpObjectNetworkClientBase> newBridge;
         if (LmcpObjectNetworkSerialBridge::s_typeName().compare(bridgeType) == 0)
         {
-            newBridge = uxas::stduxas::make_unique<LmcpObjectNetworkSerialBridge>();
+            newBridge = std::make_unique<LmcpObjectNetworkSerialBridge>();
         }
         else if (LmcpObjectNetworkTcpBridge::s_typeName().compare(bridgeType) == 0)
         {
-            newBridge = uxas::stduxas::make_unique<LmcpObjectNetworkTcpBridge>();
+            newBridge = std::make_unique<LmcpObjectNetworkTcpBridge>();
         }
         else if (LmcpObjectNetworkSubscribePushBridge::s_typeName().compare(bridgeType) == 0)
         {
-            newBridge = uxas::stduxas::make_unique<LmcpObjectNetworkSubscribePushBridge>();
+            newBridge = std::make_unique<LmcpObjectNetworkSubscribePushBridge>();
         }
         else if (LmcpObjectNetworkPublishPullBridge::s_typeName().compare(bridgeType) == 0)
         {
-            newBridge = uxas::stduxas::make_unique<LmcpObjectNetworkPublishPullBridge>();
+            newBridge = std::make_unique<LmcpObjectNetworkPublishPullBridge>();
         }
         else if (LmcpObjectNetworkZeroMqZyreBridge::s_typeName().compare(bridgeType) == 0)
         {
-            newBridge = uxas::stduxas::make_unique<LmcpObjectNetworkZeroMqZyreBridge>();
+            newBridge = std::make_unique<LmcpObjectNetworkZeroMqZyreBridge>();
         }
         else if (ImpactSubscribePushBridge::s_typeName().compare(bridgeType) == 0)
         {
-            newBridge = uxas::stduxas::make_unique<ImpactSubscribePushBridge>();
+            newBridge = std::make_unique<ImpactSubscribePushBridge>();
         }
         else
         {

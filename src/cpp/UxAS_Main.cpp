@@ -19,7 +19,6 @@
 #include "UxAS_Log.h"
 #include "UxAS_LogManagerDefaultInitializer.h"
 #include "UxAS_StringUtil.h"
-#include "stdUniquePtr.h"
 #include "FileSystemUtilities.h"
 
 #include "afrl/cmasi/AirVehicleState.h"
@@ -198,7 +197,7 @@ main(int argc, char** argv)
     //
     // internal message network server
     //
-    auto networkServer = uxas::stduxas::make_unique<uxas::communications::LmcpObjectNetworkServer>();
+    auto networkServer = std::make_unique<uxas::communications::LmcpObjectNetworkServer>();
 
     if (networkServer)
     {

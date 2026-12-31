@@ -15,7 +15,6 @@
 #include "UxAS_LogSeverityLevel.h"
 #include "UxAS_Time.h"
 
-#include "stdUniquePtr.h"
 
 #include <algorithm>
 #include <memory>
@@ -166,7 +165,7 @@ private:
     outputToLog()
     {
         outputToLoggers(std::move(m_currentHeaderAndData));
-        m_currentHeaderAndData = uxas::stduxas::make_unique<uxas::common::log::HeadLogData>();
+        m_currentHeaderAndData = std::make_unique<uxas::common::log::HeadLogData>();
     };
 
     void

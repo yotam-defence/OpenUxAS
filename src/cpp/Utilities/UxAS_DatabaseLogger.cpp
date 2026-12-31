@@ -9,7 +9,7 @@
 
 #include "UxAS_DatabaseLogger.h"
 
-#include "stdUniquePtr.h"
+#include <memory>
 
 namespace uxas
 {
@@ -23,7 +23,7 @@ DatabaseLogger::LoggerBase::CreationRegistrar<DatabaseLogger> DatabaseLogger::s_
 DatabaseLogger::DatabaseLogger()
 : LoggerBase(s_typeName())
 {
-    m_databaseLoggerHelper = uxas::stduxas::make_unique<DatabaseLoggerHelper>();
+    m_databaseLoggerHelper = std::make_unique<DatabaseLoggerHelper>();
 };
 
 DatabaseLogger::~DatabaseLogger()

@@ -450,7 +450,7 @@ double Dpss::ComputeSeperation(double& beta, xyPoint& a, xyPoint& b, xyPoint& c)
     return seperation;
 }
 
-void Dpss::PrintRoadXY(char fileName[], std::vector<xyPoint> &road)
+void Dpss::PrintRoadXY([[maybe_unused]] char fileName[], [[maybe_unused]] std::vector<xyPoint> &road)
 {
 #ifdef TODO
   char realFileName[512];
@@ -470,7 +470,7 @@ void Dpss::PrintRoadXY(char fileName[], std::vector<xyPoint> &road)
 #endif
 }
 
-void Dpss::PrintRoadXYZ(char fileName[], std::vector<xyPoint> &road)
+void Dpss::PrintRoadXYZ([[maybe_unused]] char fileName[], [[maybe_unused]] std::vector<xyPoint> &road)
 {
 #ifdef TODO
   char realFileName[512];
@@ -490,7 +490,7 @@ void Dpss::PrintRoadXYZ(char fileName[], std::vector<xyPoint> &road)
 #endif
 }
 
-void Dpss::PrintRoadLatLon(char fileName[], DpssWaypoint* wp, int numWps)
+void Dpss::PrintRoadLatLon([[maybe_unused]] char fileName[], [[maybe_unused]] DpssWaypoint* wp, [[maybe_unused]] int numWps)
 {
 #ifdef TODO
   char realFileName[512];

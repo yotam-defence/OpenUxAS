@@ -64,7 +64,7 @@ namespace n_FrameworkLib
         CPosition(const double& latitude_rad,
                 const double& longitude_rad,
                 const double& altitude_m,
-                const double& dummy
+                const double& /*dummy*/
                 )
         : m_altitude_m(altitude_m),m_latitude_rad(latitude_rad),m_longitude_rad(longitude_rad)
         {
@@ -133,7 +133,7 @@ namespace n_FrameworkLib
             return (n_Const::c_Convert::dNormalizeAngleRad(atan2(dNorth, dEast), 0.0));
         };
 
-        const double relativeAngle2D_rad(const CPosition& posPoint)const {
+        double relativeAngle2D_rad(const CPosition& posPoint)const {
             // returns the relative angle between the two
             // NOTE: the point passed in is located at the vertex of the angle
             double dNorth = m_north_m - posPoint.m_north_m;
@@ -297,7 +297,7 @@ namespace n_FrameworkLib
         };
     public:
 
-        rasCPositionID(CPosition posPosition, enType typPositionType = typNone)
+        rasCPositionID(CPosition posPosition, enType /*typPositionType*/ = typNone)
         : CPosition(posPosition),
 		m_iID(-1),
         m_typPositionType(typNone) { };
@@ -311,7 +311,7 @@ namespace n_FrameworkLib
         : m_iID(iID),
         m_typPositionType(typPositionType) { };
 
-        rasCPositionID(const rasCPositionID& rhs) {
+        rasCPositionID(const rasCPositionID& rhs) : CPosition() {
             CPosition::operator=(rhs);
             iGetID() = rhs.iGetID();
             typGetPositionType() = rhs.typGetPositionType();

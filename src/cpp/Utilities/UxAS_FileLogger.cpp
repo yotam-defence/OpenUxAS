@@ -11,7 +11,7 @@
 
 #include "UxAS_Time.h"
 
-#include "stdUniquePtr.h"
+#include <memory>
 
 namespace uxas
 {
@@ -25,7 +25,7 @@ FileLogger::LoggerBase::CreationRegistrar<FileLogger> FileLogger::s_registrar(s_
 FileLogger::FileLogger()
 : LoggerBase(s_typeName())
 {
-    m_outputFileStream = uxas::stduxas::make_unique<std::ofstream>();
+    m_outputFileStream = std::make_unique<std::ofstream>();
 };
 
 FileLogger::~FileLogger()

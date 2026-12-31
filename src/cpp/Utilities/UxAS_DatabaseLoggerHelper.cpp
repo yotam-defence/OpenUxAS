@@ -12,7 +12,7 @@
 #include "UxAS_Time.h"
 #include "UxAS_XmlUtil.h"
 
-#include "stdUniquePtr.h"
+#include <memory>
 
 #include <sqlite3.h>
 #include <iostream>
@@ -74,7 +74,7 @@ DatabaseLoggerHelper::openStream(std::string& logFilePath)
             dbFile.close();
             remove(m_dbFilePath.c_str());
         }
-            m_db = uxas::stduxas::make_unique<SQLite::Database>(m_dbFilePath, SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE);
+            m_db = std::make_unique<SQLite::Database>(m_dbFilePath, SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE);
 
             // begin transaction
             SQLite::Transaction createTableTrans(*(m_db.get()));

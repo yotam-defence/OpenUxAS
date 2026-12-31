@@ -25,7 +25,7 @@ namespace utilities
 
 
 
-v_action_t parseTreeNode::nextActions(const v_action_t &executedActions, bool &encounterExecutedOut)
+v_action_t parseTreeNode::nextActions(const v_action_t &/*executedActions*/, bool &/*encounterExecutedOut*/)
 {
     v_action_t searchResultThis;
     return searchResultThis;
@@ -48,12 +48,12 @@ void parseTreeNode::deleteTree(void)
 
 }
 
-parseTreeNode* parseTreeNode::searchAction(action_t actionIDIn)
+parseTreeNode* parseTreeNode::searchAction(action_t /*actionIDIn*/)
 {
     return NULL;
 }
 
-int parseTreeNode::randomlyShuffleChildren(double shuffleProb)
+int parseTreeNode::randomlyShuffleChildren(double /*shuffleProb*/)
 {
     return 1;
 }
@@ -114,7 +114,7 @@ parseTreeNode* actionNode::searchAction(action_t actionIDIn)
         return NULL;
 }
 
-int actionNode::randomlyShuffleChildren(double shuffleProb)
+int actionNode::randomlyShuffleChildren(double /*shuffleProb*/)
 {
     return 1; // Just break the recursion
 }
@@ -333,7 +333,7 @@ int operatorNode::randomlyShuffleChildren(double shuffleProb)
     return 1;
 }
 
-bool CAlgebraBase::checkFormulaSyntax(const std::string testString)
+bool CAlgebraBase::checkFormulaSyntax(const std::string /*testString*/)
 {
     return true;
 }

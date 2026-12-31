@@ -260,11 +260,11 @@ namespace task
         virtual bool terminate() override;
         virtual bool processReceivedLmcpMessage(std::unique_ptr<uxas::communications::data::LmcpMessage> receivedLmcpMessage) override;
 
-        virtual bool configureTask(const pugi::xml_node& serviceXmlNode){return(true);};
+        virtual bool configureTask(const pugi::xml_node& /*serviceXmlNode*/){return(true);};
         virtual bool initializeTask(){return(true);};
         virtual bool startTask(){return(true);};
         virtual bool terminateTask(){return(true);};
-        virtual bool processReceivedLmcpMessageTask(std::shared_ptr<avtas::lmcp::Object>& receivedLmcpObject){return(false);};
+        virtual bool processReceivedLmcpMessageTask(std::shared_ptr<avtas::lmcp::Object>& /*receivedLmcpObject*/){return(false);};
 
     protected:
 
@@ -286,27 +286,27 @@ namespace task
 
     protected:
 
-        virtual void activeEntityState(const std::shared_ptr<afrl::cmasi::EntityState>& entityState) { };
+        virtual void activeEntityState(const std::shared_ptr<afrl::cmasi::EntityState>& /*entityState*/) { };
         
         virtual void taskComplete() { };
 
         virtual void buildTaskPlanOptions() = 0;
 
         /*! \brief user can override this function to provide their own handler for option route responses */
-        virtual bool isHandleOptionsRouteResponse(const int64_t& vehicleId, const int64_t& optionId,
-                const int64_t& operatingRegion, std::shared_ptr<uxas::messages::route::RoutePlan>& route) {
+        virtual bool isHandleOptionsRouteResponse(const int64_t& /*vehicleId*/, const int64_t& /*optionId*/,
+                const int64_t& /*operatingRegion*/, std::shared_ptr<uxas::messages::route::RoutePlan>& /*route*/) {
             return (false);
         };
 
-        virtual bool isBuildAndSendImplementationRouteRequest(const int64_t& optionId,
-                const std::shared_ptr<uxas::messages::task::TaskImplementationRequest>& taskImplementationRequest,
-                const std::shared_ptr<uxas::messages::task::TaskOption>& taskOption) {
+        virtual bool isBuildAndSendImplementationRouteRequest(const int64_t& /*optionId*/,
+                const std::shared_ptr<uxas::messages::task::TaskImplementationRequest>& /*taskImplementationRequest*/,
+                const std::shared_ptr<uxas::messages::task::TaskOption>& /*taskOption*/) {
             return (false);
         };
 
-        virtual bool isProcessTaskImplementationRouteResponse(std::shared_ptr<uxas::messages::task::TaskImplementationResponse>& taskImplementationResponse,
-                std::shared_ptr<TaskOptionClass>& taskOptionClass,
-                int64_t& waypointId, std::shared_ptr<uxas::messages::route::RoutePlan>& route) {
+        virtual bool isProcessTaskImplementationRouteResponse(std::shared_ptr<uxas::messages::task::TaskImplementationResponse>& /*taskImplementationResponse*/,
+                std::shared_ptr<TaskOptionClass>& /*taskOptionClass*/,
+                int64_t& /*waypointId*/, std::shared_ptr<uxas::messages::route::RoutePlan>& /*route*/) {
             return (false);
         };
 

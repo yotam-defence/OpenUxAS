@@ -13,7 +13,7 @@
 #include "UxAS_FileLogger.h"
 #include "UxAS_HeadLogDataDatabaseLogger.h"
 
-#include "stdUniquePtr.h"
+#include <memory>
 
 #include <iostream>
 
@@ -37,22 +37,22 @@ LogManager::getInstance()
         // force initialization of classes and their static class members
         // <editor-fold defaultstate="collapsed" desc="trigger static LoggerBase subclass initialization">
         {
-            auto logger = uxas::stduxas::make_unique<uxas::common::log::ConsoleLogger>();
+            auto logger = std::make_unique<uxas::common::log::ConsoleLogger>();
         }
         {
-            auto logger = uxas::stduxas::make_unique<uxas::common::log::DatabaseLogger>();
+            auto logger = std::make_unique<uxas::common::log::DatabaseLogger>();
         }
         {
-            auto logger = uxas::stduxas::make_unique<uxas::common::log::FileLogger>();
+            auto logger = std::make_unique<uxas::common::log::FileLogger>();
         }
         {
-            auto logger = uxas::stduxas::make_unique<uxas::common::log::HeadLogDataDatabaseLogger>();
+            auto logger = std::make_unique<uxas::common::log::HeadLogDataDatabaseLogger>();
         }
         // </editor-fold>
 
         s_instance.reset(new LogManager);
         s_instance->m_isLoggingThreadId = uxas::common::ConfigurationManager::getInstance().getIsLoggingThreadId();
-        s_instance->m_currentHeaderAndData = uxas::stduxas::make_unique<uxas::common::log::HeadLogData>();
+        s_instance->m_currentHeaderAndData = std::make_unique<uxas::common::log::HeadLogData>();
     }
 
     return *s_instance;

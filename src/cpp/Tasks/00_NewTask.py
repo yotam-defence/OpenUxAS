@@ -43,7 +43,7 @@ def main():
 
 	headersString = '// DO NOT REMOVE - USED TO AUTOMATICALLY ADD NEW TASK HEADERS'
 	codeString = '// DO NOT REMOVE - USED TO AUTOMATICALLY ADD NEW TASK DUMMY INSTANCES'
-	newCodeString = '{0}\n{{auto svc = uxas::stduxas::make_unique<uxas::service::task::{1}>();}}'.format(codeString,newTaskName)
+	newCodeString = '{0}\n{{auto svc = std::make_unique<uxas::service::task::{1}>();}}'.format(codeString,newTaskName)
 	replaceValues = {
 		headersString : '{0}\n#include "{1}.h"'.format(headersString,newTaskName),
 		codeString : newCodeString,

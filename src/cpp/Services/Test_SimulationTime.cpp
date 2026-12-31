@@ -36,7 +36,7 @@ ServiceBase(Test_SimulationTime::s_typeName(), "")
 Test_SimulationTime::~Test_SimulationTime() { };
 
 bool
-Test_SimulationTime::configure(const pugi::xml_node& serviceXmlNode)
+Test_SimulationTime::configure(const pugi::xml_node& /*serviceXmlNode*/)
 {
     bool isSuccess{true};
     

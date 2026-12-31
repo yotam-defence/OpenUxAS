@@ -84,8 +84,6 @@ AssignmentTreeBranchBoundBase::configure(const pugi::xml_node& ndComponent)
     bool bSuccess{true};
 
     std::string strBasePath = m_workDirectoryPath;
-    uint32_t ui32EntityID = m_entityId;
-    uint32_t ui32LmcpMessageSize_max = 100000;
     std::stringstream sstrErrors;
 
     std::string strComponentType = ndComponent.attribute(STRING_XML_TYPE).value();
@@ -205,7 +203,7 @@ AssignmentTreeBranchBoundBase::processReceivedLmcpMessage(std::unique_ptr<uxas::
     return (false); // always false implies never terminating service from here
 };
 
-bool AssignmentTreeBranchBoundBase::AssigmentPrerequisites::isAssignmentReady(const bool& isUsingAssignmentTypes)
+bool AssignmentTreeBranchBoundBase::AssigmentPrerequisites::isAssignmentReady([[maybe_unused]] const bool& isUsingAssignmentTypes)
 {
     bool isHavePrerequisites(false);
 
@@ -739,7 +737,7 @@ m_isLeafNode(rhs.m_isLeafNode)
     // do not copy children !!!!!!!!
 };
 
-void c_Node_Base::printStatus(const std::string& Message)
+void c_Node_Base::printStatus([[maybe_unused]] const std::string& Message)
 {
     double timeSinceStart_s = static_cast<double> (uxas::common::utilities::c_TimeUtilities::getTimeNow_ms() -
             m_staticAssignmentParameters->m_assignmentStartTime_ms) / 1000.0;
@@ -1069,7 +1067,7 @@ void c_Node_Base::NodeAssignment(std::unique_ptr<c_VehicleAssignmentState>& vehi
     }
 }
 
-void c_Node_Base::calculateAssignmentCostBase(std::unique_ptr<c_VehicleAssignmentState>& vehicleAssignmentState, const int64_t& taskOptionId,
+void c_Node_Base::calculateAssignmentCostBase(std::unique_ptr<c_VehicleAssignmentState>& vehicleAssignmentState, [[maybe_unused]] const int64_t& taskOptionId,
                                               const int64_t& taskTime_ms, const int64_t& travelTime_ms,
                                               int64_t& nodeCost, int64_t& evaluationOrderCost)
 {

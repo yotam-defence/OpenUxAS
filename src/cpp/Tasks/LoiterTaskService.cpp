@@ -48,7 +48,7 @@ LoiterTaskService::~LoiterTaskService() {
 };
 
 bool
-LoiterTaskService::configureTask(const pugi::xml_node& ndComponent) {
+LoiterTaskService::configureTask(const pugi::xml_node& /*ndComponent*/) {
     bool isSuccessful(true);
 
     if (isSuccessful) {
@@ -70,7 +70,7 @@ LoiterTaskService::configureTask(const pugi::xml_node& ndComponent) {
 }
 
 bool
-LoiterTaskService::processReceivedLmcpMessageTask(std::shared_ptr<avtas::lmcp::Object>& receivedLmcpObject) {
+LoiterTaskService::processReceivedLmcpMessageTask(std::shared_ptr<avtas::lmcp::Object>& /*receivedLmcpObject*/) {
     return (false); // always false implies never terminating service from here
 };
 
@@ -109,8 +109,8 @@ void LoiterTaskService::buildTaskPlanOptions() {
 };
 
 bool LoiterTaskService::isProcessTaskImplementationRouteResponse(std::shared_ptr<uxas::messages::task::TaskImplementationResponse>& taskImplementationResponse,
-        std::shared_ptr<TaskOptionClass>& taskOptionClass,
-        int64_t& waypointId, std::shared_ptr<uxas::messages::route::RoutePlan>& route) {
+        std::shared_ptr<TaskOptionClass>& /*taskOptionClass*/,
+        int64_t& /*waypointId*/, std::shared_ptr<uxas::messages::route::RoutePlan>& /*route*/) {
 
     if (m_loiterTask->getDesiredAction()) {
         auto loiterAction = m_loiterTask->getDesiredAction()->clone();
@@ -125,7 +125,7 @@ bool LoiterTaskService::isProcessTaskImplementationRouteResponse(std::shared_ptr
     return false;
 }
 
-void LoiterTaskService::activeEntityState(const std::shared_ptr<afrl::cmasi::EntityState>& entityState) {
+void LoiterTaskService::activeEntityState(const std::shared_ptr<afrl::cmasi::EntityState>& /*entityState*/) {
 
 }
 

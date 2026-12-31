@@ -11,7 +11,7 @@
 
 #include "UxAS_Time.h"
 
-#include "stdUniquePtr.h"
+#include <memory>
 #include "UxAS_XmlUtil.h"
 
 namespace uxas
@@ -43,7 +43,7 @@ HeadLogDataDatabaseLogger::configure(const std::string& location, const bool isT
     m_isTimestamp = isTimestamp;
     m_isLogThreadId = isLogThreadId;
     m_loggerStatementCountLimit = loggerStatementCountLimit;
-    m_HeadLogDataDatabaseLoggerHelper = uxas::stduxas::make_unique<DatabaseLoggerHelper>();
+    m_HeadLogDataDatabaseLoggerHelper = std::make_unique<DatabaseLoggerHelper>();
     
     std::string dbTableColumnNames{"time_ms"};
     if (m_isLogThreadId)

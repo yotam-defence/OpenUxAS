@@ -65,7 +65,7 @@ BlockadeTaskService::~BlockadeTaskService()
 };
 
 bool
-BlockadeTaskService::configureTask(const pugi::xml_node& ndComponent)
+BlockadeTaskService::configureTask(const pugi::xml_node& /*ndComponent*/)
 
 {
     std::string strBasePath = m_workDirectoryPath;

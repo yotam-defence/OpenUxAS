@@ -28,7 +28,7 @@ ZeroMqSenderBase::~ZeroMqSenderBase()
     uint32_t lingerDuration_ms(0);
     if (m_zmqSocket)
     {
-        m_zmqSocket->setsockopt(ZMQ_LINGER, &lingerDuration_ms, sizeof(lingerDuration_ms));
+        m_zmqSocket->set(zmq::sockopt::linger, static_cast<int>(lingerDuration_ms));
         std::this_thread::sleep_for(std::chrono::milliseconds(10));
         m_zmqSocket->close();
         std::this_thread::sleep_for(std::chrono::milliseconds(50));

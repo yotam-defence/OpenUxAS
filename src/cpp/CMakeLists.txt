@@ -15,6 +15,11 @@
 
 set(UXAS_SRC_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
 
+# Directory scope, so third-party dependencies are not affected.
+if(ENABLE_WARNINGS)
+    add_compile_options(-Wall -Wextra)
+endif()
+
 # ============================================================================
 # uxas_common_includes -- flat include path umbrella (INTERFACE)
 # ============================================================================
@@ -47,10 +52,8 @@ target_include_directories(uxas_common_includes INTERFACE
 # Third-party header dependencies used across multiple modules.
 target_link_libraries(uxas_common_includes INTERFACE
     lmcp
-    Boost::filesystem
     Boost::regex
     Boost::date_time
-    Boost::system
     Boost::geometry
     Boost::graph
     Boost::polygon

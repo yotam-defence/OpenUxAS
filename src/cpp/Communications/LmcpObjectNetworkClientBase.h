@@ -307,7 +307,7 @@ protected:
      */
     virtual
     bool
-    configure(const pugi::xml_node& xmlNode) { return (true); };
+    configure(const pugi::xml_node& /*xmlNode*/) { return (true); };
 
     /** \brief The virtual <B><i>initialize</i></B> method is invoked by the 
      * <B><i>LmcpObjectNetworkClientBase</i></B> class after completing 
@@ -346,7 +346,7 @@ protected:
      */
     virtual
     bool
-    processReceivedLmcpMessage(std::unique_ptr<uxas::communications::data::LmcpMessage> receivedLmcpMessage) { return (false); };
+    processReceivedLmcpMessage(std::unique_ptr<uxas::communications::data::LmcpMessage> /*receivedLmcpMessage*/) { return (false); };
     
     /** \brief The virtual <B><i>processReceivedSerializedLmcpMessage</i></B> is 
      * repeatedly invoked by the <B><i>LmcpObjectNetworkClientBase</i></B> class in an 
@@ -358,7 +358,7 @@ protected:
      */
     virtual
     bool
-    processReceivedSerializedLmcpMessage(std::unique_ptr<uxas::communications::data::AddressedAttributedMessage> receivedSerializedLmcpMessage) { return (false); };
+    processReceivedSerializedLmcpMessage(std::unique_ptr<uxas::communications::data::AddressedAttributedMessage> /*receivedSerializedLmcpMessage*/) { return (false); };
     
 public:
     /** \brief The <B><i>addSubscriptionAddress</i></B> can be invoked 

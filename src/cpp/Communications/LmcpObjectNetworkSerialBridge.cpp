@@ -9,6 +9,8 @@
 
 #include "LmcpObjectNetworkSerialBridge.h"
 
+#include <memory>
+
 #include "SerialHelper.h"
 
 #include "UxAS_Log.h"
@@ -106,7 +108,7 @@ LmcpObjectNetworkSerialBridge::initialize()
     bool isSuccess{false};
 
     // initialize the serial connection
-    m_serialConnection = uxas::stduxas::make_unique<serial::Serial>(m_serialPortAddress, m_serialBaudRate, serial::Timeout::simpleTimeout(m_serialTimeout_ms));
+    m_serialConnection = std::make_unique<serial::Serial>(m_serialPortAddress, m_serialBaudRate, serial::Timeout::simpleTimeout(m_serialTimeout_ms));
     if (m_serialConnection->isOpen())
     {
         isSuccess = true;
@@ -123,7 +125,7 @@ LmcpObjectNetworkSerialBridge::initialize()
 bool
 LmcpObjectNetworkSerialBridge::start()
 {
-    m_serialProcessingThread = uxas::stduxas::make_unique<std::thread>(&LmcpObjectNetworkSerialBridge::executeSerialReceiveProcessing, this);
+    m_serialProcessingThread = std::make_unique<std::thread>(&LmcpObjectNetworkSerialBridge::executeSerialReceiveProcessing, this);
     UXAS_LOG_INFORM(s_typeName(), "::start serial receive processing thread [", m_serialProcessingThread->get_id(), "]");
     return (true);
 };
@@ -208,7 +210,7 @@ LmcpObjectNetworkSerialBridge::executeSerialReceiveProcessing()
                     while (!recvdSerialDataSegment.empty())
                     {
                         UXAS_LOG_DEBUGGING(s_typeName(), "::executeSerialReceiveProcessing [", m_entityIdNetworkIdUnicastString, "] processing complete object string segment retrieved from serial buffer");
-                        std::unique_ptr<uxas::communications::data::AddressedAttributedMessage> recvdAddAttMsg = uxas::stduxas::make_unique<uxas::communications::data::AddressedAttributedMessage>();
+                        std::unique_ptr<uxas::communications::data::AddressedAttributedMessage> recvdAddAttMsg = std::make_unique<uxas::communications::data::AddressedAttributedMessage>();
                         if (recvdAddAttMsg->setAddressAttributesAndPayloadFromDelimitedString(std::move(recvdSerialDataSegment)))
                         {
                             if (m_nonImportForwardAddresses.find(recvdAddAttMsg->getAddress()) == m_nonImportForwardAddresses.end())

@@ -174,6 +174,10 @@ endif()
 # mismatch gracefully.
 add_subdirectory("${LMCP_DIR}" "${CMAKE_BINARY_DIR}/lmcp")
 
+if(ENABLE_WARNINGS)
+    target_compile_options(lmcp PRIVATE -Wall -Wextra)
+endif()
+
 # ---------------------------------------------------------------------------
 # Custom target for explicit regeneration
 # ---------------------------------------------------------------------------

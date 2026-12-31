@@ -12,7 +12,7 @@
 #include "UxAS_ConfigurationManager.h"
 #include "UxAS_Log.h"
 
-#include "stdUniquePtr.h"
+#include <memory>
 
 #if (defined(__APPLE__) && defined(__MACH__))
 #define OSX
@@ -26,7 +26,7 @@
 #elif (!defined(WIN32))
 #include <unistd.h>
 #include <sys/select.h>
-#include <termio.h>
+#include <termios.h>
 #include <set>
 #endif
 
@@ -145,7 +145,7 @@ ZeroMqZyreBridge::start(const std::string& zyreNetworkDevice, const std::string&
     {
         m_isStarted = true;
         m_isTerminate = false;
-        m_zyreEventProcessingThread = uxas::stduxas::make_unique<std::thread>(&ZeroMqZyreBridge::executeZyreEventProcessing, this);
+        m_zyreEventProcessingThread = std::make_unique<std::thread>(&ZeroMqZyreBridge::executeZyreEventProcessing, this);
         UXAS_LOG_INFORM_ASSIGNMENT(s_typeName(), "::start Zyre event processing thread [", m_zyreEventProcessingThread->get_id(), "]");
     }
     else
@@ -337,7 +337,7 @@ ZeroMqZyreBridge::executeZyreEventProcessing()
             }
             else
             {
-                int rc = zpoller_remove(poller, zyre_socket(m_zyreNode));
+                [[maybe_unused]] int rc = zpoller_remove(poller, zyre_socket(m_zyreNode));
                 assert(rc == 0);
                 zpoller_destroy(&poller);
                 break;

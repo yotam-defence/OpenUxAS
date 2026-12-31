@@ -53,8 +53,11 @@ If you would like to copy-paste commands from this README, you should only copy 
 We've tried to make getting started with OpenUxAS as simple as possible.
 Before you begin, you will need:
 
-1. Ubuntu 22.04 or 20.04
+1. Ubuntu 24.04 or 22.04
 2. git
+
+OpenUxAS is built as C++20, so the C++ compiler must support it (verified with GCC 13). Ubuntu 20.04's
+default compiler, GCC 9, does not accept `-std=c++20`.
 
 Use git to clone this repository:
 

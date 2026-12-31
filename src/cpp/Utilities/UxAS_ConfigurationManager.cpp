@@ -109,7 +109,7 @@ ConfigurationManager::unloadXml()
 };
 
 bool
-ConfigurationManager::loadXml(const std::string& xml, bool isFile, bool isBaseXml, bool isSetEntityPptys)
+ConfigurationManager::loadXml(const std::string& xml, bool isFile, bool isBaseXml, bool /*isSetEntityPptys*/)
 {
     bool isSuccess{false};
     pugi::xml_parse_result xmlParseSuccess;

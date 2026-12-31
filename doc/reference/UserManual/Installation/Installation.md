@@ -54,8 +54,9 @@ included with UxAS.
 Supported platforms
 ===================
 
-For an Ubuntu 16.04 or Mac OS X system with the listed prerequisite
-tools installed, UxAS should build from source without issue. Support
+UxAS is built as C++20. On a Linux or Mac OS X system with the listed
+prerequisite tools and a C++20 compiler (verified with GCC 13 on Linux),
+UxAS should build from source without issue. Support
 for Windows is available on Windows 7 and 10 using Visual Studio.
 
 Installing Prerequisite Tools on Ubuntu Linux -or- Mac OS X (Partially-Automated)
@@ -98,8 +99,7 @@ Installing Prerequisite Tools on Ubuntu Linux
 4.  Install Boostlibraries (**optional but recommended**; see external
     dependencies section): in terminal
 
-    -   sudo apt-get install libboost-filesystem-dev libboost-regex-dev
-        libboost-system-dev
+    -   sudo apt-get install libboost-regex-dev
 
 5.  Install doxygen and related packages **optional**: in terminal
 

@@ -9,6 +9,8 @@
 
 
 #include "ImpactSubscribePushBridge.h"
+
+#include <memory>
 #include "ZeroMqFabric.h"
 #include "UxAS_ConfigurationManager.h"
 #include "UxAS_Log.h"
@@ -169,7 +171,7 @@ ImpactSubscribePushBridge::initialize()
     // loop through m_externalSubscriptionAddresses and subscribe following IMPACT message addressing
     for (auto externalSubscription : m_externalSubscriptionAddresses)
     {
-        subscriber->setsockopt(ZMQ_SUBSCRIBE, externalSubscription.c_str(), externalSubscription.size());
+        subscriber->set(zmq::sockopt::subscribe, externalSubscription);
     }
 
     UXAS_LOG_INFORM(s_typeName(), "::initialize succeeded");
@@ -179,7 +181,7 @@ ImpactSubscribePushBridge::initialize()
 bool
 ImpactSubscribePushBridge::start()
 {
-    m_externalReceiveProcessingThread = uxas::stduxas::make_unique<std::thread>(&ImpactSubscribePushBridge
+    m_externalReceiveProcessingThread = std::make_unique<std::thread>(&ImpactSubscribePushBridge
         ::executeExternalSerializedLmcpObjectReceiveProcessing, this);
     UXAS_LOG_INFORM(s_typeName(), "::start subscribe receive processing thread [", m_externalReceiveProcessingThread->get_id(), "]");
     return (true);
@@ -286,7 +288,7 @@ ImpactSubscribePushBridge::executeExternalSerializedLmcpObjectReceiveProcessing(
             if(ptr_Object)
             {
                 auto broadcast_address = ptr_Object->getFullLmcpTypeName();
-                std::unique_ptr<uxas::communications::data::AddressedAttributedMessage> recvdAddAttMsg = uxas::stduxas::make_unique<uxas::communications::data::AddressedAttributedMessage>();
+                std::unique_ptr<uxas::communications::data::AddressedAttributedMessage> recvdAddAttMsg = std::make_unique<uxas::communications::data::AddressedAttributedMessage>();
 
                 // internal message addressing is formatted as 'broadcast' from 'fusion' group
                 // with entity ID set from configuration

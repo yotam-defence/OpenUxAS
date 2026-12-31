@@ -57,7 +57,7 @@ CommRelayTaskService::~CommRelayTaskService()
 };
 
 bool
-CommRelayTaskService::configureDynamicTask(const pugi::xml_node& ndComponent)
+CommRelayTaskService::configureDynamicTask(const pugi::xml_node& /*ndComponent*/)
 
 {
     std::string strBasePath = m_workDirectoryPath;
@@ -148,7 +148,6 @@ CommRelayTaskService::processRecievedLmcpMessageDynamicTask(std::shared_ptr<avta
 std::shared_ptr<afrl::cmasi::Location3D> CommRelayTaskService::calculateTargetLocation(const std::shared_ptr<afrl::cmasi::EntityState> entityState)
 {
     auto middle = std::shared_ptr<afrl::cmasi::Location3D>(entityState->getLocation()->clone());
-    int64_t optionId(TaskOptionClass::m_firstOptionId);
     if (m_supportedEntityStateLast)
     {
         // look up speed to use for commanding vehicle
@@ -191,24 +190,24 @@ void CommRelayTaskService::moveToHalfWayPoint(const std::shared_ptr<afrl::cmasi:
     if (!towerLocation) // don't care if not enabled, still attempt relay
         return;
 
-        // determine destination location
-        uxas::common::utilities::CUnitConversions flatEarth;
-        double north, east;
-        flatEarth.ConvertLatLong_degToNorthEast_m(towerLocation->getLatitude(), towerLocation->getLongitude(), north, east);
-        Dpss_Data_n::xyPoint tower(east, north);
-        flatEarth.ConvertLatLong_degToNorthEast_m(m_supportedEntityStateLast->getLatitude(), m_supportedEntityStateLast->getLongitude(), north, east);
-        Dpss_Data_n::xyPoint target(east, north);
+    // determine destination location
+    uxas::common::utilities::CUnitConversions flatEarth;
+    double north, east;
+    flatEarth.ConvertLatLong_degToNorthEast_m(towerLocation->getLatitude(), towerLocation->getLongitude(), north, east);
+    Dpss_Data_n::xyPoint tower(east, north);
+    flatEarth.ConvertLatLong_degToNorthEast_m(m_supportedEntityStateLast->getLatitude(), m_supportedEntityStateLast->getLongitude(), north, east);
+    Dpss_Data_n::xyPoint target(east, north);
 
-        // go halfway between 'targetLocation' and 'tower' TODO: make this more efficient?
-        target.x = (tower.x + target.x) / 2;
-        target.y = (tower.y + target.y) / 2;
+    // go halfway between 'targetLocation' and 'tower' TODO: make this more efficient?
+    target.x = (tower.x + target.x) / 2;
+    target.y = (tower.y + target.y) / 2;
 
-        // back to lat/lon
-        double lat, lon;
-        flatEarth.ConvertNorthEast_mToLatLong_deg(target.y, target.x, lat, lon);
+    // back to lat/lon
+    double lat, lon;
+    flatEarth.ConvertNorthEast_mToLatLong_deg(target.y, target.x, lat, lon);
 
-        supportedEntityStateLocation->setLatitude(lat);
-        supportedEntityStateLocation->setLongitude(lon);
+    supportedEntityStateLocation->setLatitude(lat);
+    supportedEntityStateLocation->setLongitude(lon);
 }
 
 }; //namespace task

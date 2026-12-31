@@ -23,7 +23,7 @@ namespace n_ZMQ
 //    typedef std::shared_ptr<zctx_t> PTR_ZCTX_t;
 
     
-static void
+static inline void
 zmsgPopstr (zmsg_t *self,std::string& strMessage)
 {
     assert (self);
@@ -40,7 +40,7 @@ zmsgPopstr (zmsg_t *self,std::string& strMessage)
 }
 
     
-static int
+static inline int
 s_SendString (void *socket, bool more,const std::string strString)
 {
     assert (socket);
@@ -58,7 +58,7 @@ s_SendString (void *socket, bool more,const std::string strString)
 
 //  ---------------------------------------------------------------------
 //  Return the item at the specified key, or null
-static void ZhashLookup(zhash_t *headers,const std::string& strKey,std::string& strValue)
+static inline void ZhashLookup(zhash_t *headers,const std::string& strKey,std::string& strValue)
 {
     std::string strReturn;
     char * cstrKey = new char [strKey.length()+1];
@@ -75,7 +75,7 @@ static void ZhashLookup(zhash_t *headers,const std::string& strKey,std::string& 
 //  ---------------------------------------------------------------------
 //  Set node header; these are provided to other nodes during discovery
 //  and come in each ENTER message.
-static void zyreSetHeaderEntry(zyre_t* pZyreNode,const std::string& strKey,const std::string& strValue)
+static inline void zyreSetHeaderEntry(zyre_t* pZyreNode,const std::string& strKey,const std::string& strValue)
 {
         char * cstrKey = new char [strKey.length()+1];
         std::strcpy (cstrKey,strKey.c_str());
@@ -89,7 +89,7 @@ static void zyreSetHeaderEntry(zyre_t* pZyreNode,const std::string& strKey,const
 //  ---------------------------------------------------------------------
 //  Join a named group; after joining a group you can send messages to
 //  the group and all Zyre nodes in that group will receive them.
-static void zyreJoin(zyre_t* pZyreNode,const std::string& strZyreGroup)
+static inline void zyreJoin(zyre_t* pZyreNode,const std::string& strZyreGroup)
 {
         char * cstrZyreGroup = new char [strZyreGroup.length()+1];
         std::strcpy (cstrZyreGroup, strZyreGroup.c_str());
@@ -102,7 +102,7 @@ static void zyreJoin(zyre_t* pZyreNode,const std::string& strZyreGroup)
 //  Send message to single peer, specified as a UUID string
 //  Destroys message after sending
 
-static int zyreWhisper (zyre_t* pZyreNode,std::string& strPeer,const std::string strMessage)
+static inline int zyreWhisper (zyre_t* pZyreNode,std::string& strPeer,const std::string strMessage)
 {
     assert (pZyreNode);
     assert(!strPeer.empty());
@@ -114,7 +114,7 @@ static int zyreWhisper (zyre_t* pZyreNode,std::string& strPeer,const std::string
     return 0;
 }
 
-static int zyreWhisper2 (zyre_t* pZyreNode,const std::string& strPeer,const std::string strMessage)
+static inline int zyreWhisper2 (zyre_t* pZyreNode,const std::string& strPeer,const std::string strMessage)
 {
     assert (pZyreNode);
     assert(!strPeer.empty());
@@ -131,7 +131,7 @@ static int zyreWhisper2 (zyre_t* pZyreNode,const std::string& strPeer,const std:
 //  Send message to a named group
 //  Destroys message after sending
 
-static int zyreShout (zyre_t* pZyreNode,std::string& strGroup,const std::string strMessage)
+static inline int zyreShout (zyre_t* pZyreNode,std::string& strGroup,const std::string strMessage)
 {
     assert(pZyreNode);
     assert(!strGroup.empty());

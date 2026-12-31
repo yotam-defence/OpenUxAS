@@ -24,13 +24,11 @@ std::string ZmqGenericReceiver::receive() {
         return retVal;
     }
     // NOTE: Logic here does not poll socket for possible messages and will block!
-    bool firstMessagePart = true;
     int more = 1;
     while (more) {
         zmq::message_t msg;
-        m_socket->getRawZmqSocket()->recv(&msg);
-        size_t moreSize = sizeof(more);
-        m_socket->getRawZmqSocket()->getsockopt(ZMQ_RCVMORE, &more, &moreSize);
+        static_cast<void>(m_socket->getRawZmqSocket()->recv(msg, zmq::recv_flags::none));
+        more = m_socket->getRawZmqSocket()->get(zmq::sockopt::rcvmore);
         // Use string concatenation for combining multipart messages from socket.
         retVal += std::string{static_cast<const char*>(msg.data()), msg.size()};
     }

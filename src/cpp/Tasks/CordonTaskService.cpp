@@ -130,7 +130,7 @@ CordonTaskService::CordonTaskService()
 CordonTaskService::~CordonTaskService() { };
 
 bool
-CordonTaskService::configureTask(const pugi::xml_node& ndComponent)
+CordonTaskService::configureTask(const pugi::xml_node& /*ndComponent*/)
 
 {
     std::string strBasePath = m_workDirectoryPath;

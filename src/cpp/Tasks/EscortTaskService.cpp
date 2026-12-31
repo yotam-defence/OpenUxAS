@@ -58,12 +58,10 @@ EscortTaskService::~EscortTaskService()
 };
 
 bool
-EscortTaskService::configureDynamicTask(const pugi::xml_node& ndComponent)
+EscortTaskService::configureDynamicTask(const pugi::xml_node& /*ndComponent*/)
 
 {
     std::string strBasePath = m_workDirectoryPath;
-    uint32_t ui32EntityID = m_entityId;
-    uint32_t ui32LmcpMessageSize_max = 100000;
     std::stringstream sstrErrors;
 
     bool isSuccessful(true);
@@ -151,7 +149,7 @@ bool EscortTaskService::processRecievedLmcpMessageDynamicTask(std::shared_ptr<av
 }
 
 
-std::shared_ptr<afrl::cmasi::Location3D> EscortTaskService::calculateTargetLocation(const std::shared_ptr<afrl::cmasi::EntityState> entityState)
+std::shared_ptr<afrl::cmasi::Location3D> EscortTaskService::calculateTargetLocation(const std::shared_ptr<afrl::cmasi::EntityState> /*entityState*/)
 {
     std::shared_ptr<afrl::cmasi::Location3D> targetLocation;
     if (!m_supportedEntityStateLast) {
@@ -163,12 +161,6 @@ std::shared_ptr<afrl::cmasi::Location3D> EscortTaskService::calculateTargetLocat
     targetLocation.reset(m_supportedEntityStateLast->getLocation()->clone());
     targetHeading = m_supportedEntityStateLast->getHeading();
     targetSpeed = m_supportedEntityStateLast->getGroundspeed();
-
-    double speed = entityState->getGroundspeed();
-    if (m_entityConfigurations.find(entityState->getID()) != m_entityConfigurations.end())
-    {
-        speed = m_entityConfigurations[entityState->getID()]->getNominalSpeed();
-    }
 
     CalculateTargetPoint(targetLocation, targetHeading, targetSpeed, m_escortTask);
     return targetLocation;

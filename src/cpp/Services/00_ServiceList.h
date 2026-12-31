@@ -137,59 +137,59 @@
 
 
 // examples
-{auto svc = uxas::stduxas::make_unique<uxas::service::HelloWorld>();}
+{auto svc = std::make_unique<uxas::service::HelloWorld>();}
 
 // data
-{auto svc = uxas::stduxas::make_unique<uxas::service::data::MessageLoggerDataService>();}
-{auto svc = uxas::stduxas::make_unique<uxas::service::data::AutomationDiagramDataService>();}
+{auto svc = std::make_unique<uxas::service::data::MessageLoggerDataService>();}
+{auto svc = std::make_unique<uxas::service::data::AutomationDiagramDataService>();}
 
 // task
-{auto svc = uxas::stduxas::make_unique<uxas::service::task::AssignmentCoordinatorTaskService>();}
-{auto svc = uxas::stduxas::make_unique<uxas::service::task::AngledAreaSearchTaskService>();}
-{auto svc = uxas::stduxas::make_unique<uxas::service::task::BlockadeTaskService>();}
-{auto svc = uxas::stduxas::make_unique<uxas::service::task::CmasiAreaSearchTaskService>();}
-{auto svc = uxas::stduxas::make_unique<uxas::service::task::CmasiLineSearchTaskService>();}
-{auto svc = uxas::stduxas::make_unique<uxas::service::task::CmasiPointSearchTaskService>();}
-{auto svc = uxas::stduxas::make_unique<uxas::service::task::CommRelayTaskService>();}
-{auto svc = uxas::stduxas::make_unique<uxas::service::task::CordonTaskService>();}
-{auto svc = uxas::stduxas::make_unique<uxas::service::task::EscortTaskService>();}
-{auto svc = uxas::stduxas::make_unique<uxas::service::task::ImpactLineSearchTaskService>();}
-{auto svc = uxas::stduxas::make_unique<uxas::service::task::ImpactPointSearchTaskService>();}
-{auto svc = uxas::stduxas::make_unique<uxas::service::task::MultiVehicleWatchTaskService>();}
-{auto svc = uxas::stduxas::make_unique<uxas::service::task::OverwatchTaskService>();}
-{auto svc = uxas::stduxas::make_unique<uxas::service::task::PatternSearchTaskService>();}
-{auto svc = uxas::stduxas::make_unique<uxas::service::task::TaskManagerService>();}
-{auto svc = uxas::stduxas::make_unique<uxas::service::task::TaskTrackerService>();}
-{auto svc = uxas::stduxas::make_unique<uxas::service::task::MustFlyTaskService>();}
-{auto svc = uxas::stduxas::make_unique<uxas::service::task::LoiterTaskService>();}
+{auto svc = std::make_unique<uxas::service::task::AssignmentCoordinatorTaskService>();}
+{auto svc = std::make_unique<uxas::service::task::AngledAreaSearchTaskService>();}
+{auto svc = std::make_unique<uxas::service::task::BlockadeTaskService>();}
+{auto svc = std::make_unique<uxas::service::task::CmasiAreaSearchTaskService>();}
+{auto svc = std::make_unique<uxas::service::task::CmasiLineSearchTaskService>();}
+{auto svc = std::make_unique<uxas::service::task::CmasiPointSearchTaskService>();}
+{auto svc = std::make_unique<uxas::service::task::CommRelayTaskService>();}
+{auto svc = std::make_unique<uxas::service::task::CordonTaskService>();}
+{auto svc = std::make_unique<uxas::service::task::EscortTaskService>();}
+{auto svc = std::make_unique<uxas::service::task::ImpactLineSearchTaskService>();}
+{auto svc = std::make_unique<uxas::service::task::ImpactPointSearchTaskService>();}
+{auto svc = std::make_unique<uxas::service::task::MultiVehicleWatchTaskService>();}
+{auto svc = std::make_unique<uxas::service::task::OverwatchTaskService>();}
+{auto svc = std::make_unique<uxas::service::task::PatternSearchTaskService>();}
+{auto svc = std::make_unique<uxas::service::task::TaskManagerService>();}
+{auto svc = std::make_unique<uxas::service::task::TaskTrackerService>();}
+{auto svc = std::make_unique<uxas::service::task::MustFlyTaskService>();}
+{auto svc = std::make_unique<uxas::service::task::LoiterTaskService>();}
 
 // DO NOT REMOVE - USED TO AUTOMATICALLY ADD NEW TASK DUMMY INSTANCES
-{auto svc = uxas::stduxas::make_unique<uxas::service::task::RendezvousTask>();}
+{auto svc = std::make_unique<uxas::service::task::RendezvousTask>();}
 
 
 // test
-{auto svc = uxas::stduxas::make_unique<uxas::service::test::SendMessagesService>();}
-{auto svc = uxas::stduxas::make_unique<uxas::service::test::SerialAutomationRequestTestService>();}
-{auto svc = uxas::stduxas::make_unique<uxas::service::test::Test_SimulationTime>();}
+{auto svc = std::make_unique<uxas::service::test::SendMessagesService>();}
+{auto svc = std::make_unique<uxas::service::test::SerialAutomationRequestTestService>();}
+{auto svc = std::make_unique<uxas::service::test::Test_SimulationTime>();}
 
 // general services
-{auto svc = uxas::stduxas::make_unique<uxas::service::AssignmentTreeBranchBoundService>();}
-{auto svc = uxas::stduxas::make_unique<uxas::service::AutomationRequestValidatorService>();}
-{auto svc = uxas::stduxas::make_unique<uxas::service::BatchSummaryService>();}
-{auto svc = uxas::stduxas::make_unique<uxas::service::OperatingRegionStateService>();}
-{auto svc = uxas::stduxas::make_unique<uxas::service::OsmPlannerService>();}
-{auto svc = uxas::stduxas::make_unique<uxas::service::PlanBuilderService>();}
-{auto svc = uxas::stduxas::make_unique<uxas::service::RouteAggregatorService>();}
-{auto svc = uxas::stduxas::make_unique<uxas::service::RoutePlannerService>();}
-{auto svc = uxas::stduxas::make_unique<uxas::service::SensorManagerService>();}
-{auto svc = uxas::stduxas::make_unique<uxas::service::WaypointPlanManagerService>();}
-{auto svc = uxas::stduxas::make_unique<uxas::service::SimpleWaypointPlanManagerService>();}
-{auto svc = uxas::stduxas::make_unique<uxas::service::RoutePlannerVisibilityService>();}
-{auto svc = uxas::stduxas::make_unique<uxas::service::SteeringService>();}
+{auto svc = std::make_unique<uxas::service::AssignmentTreeBranchBoundService>();}
+{auto svc = std::make_unique<uxas::service::AutomationRequestValidatorService>();}
+{auto svc = std::make_unique<uxas::service::BatchSummaryService>();}
+{auto svc = std::make_unique<uxas::service::OperatingRegionStateService>();}
+{auto svc = std::make_unique<uxas::service::OsmPlannerService>();}
+{auto svc = std::make_unique<uxas::service::PlanBuilderService>();}
+{auto svc = std::make_unique<uxas::service::RouteAggregatorService>();}
+{auto svc = std::make_unique<uxas::service::RoutePlannerService>();}
+{auto svc = std::make_unique<uxas::service::SensorManagerService>();}
+{auto svc = std::make_unique<uxas::service::WaypointPlanManagerService>();}
+{auto svc = std::make_unique<uxas::service::SimpleWaypointPlanManagerService>();}
+{auto svc = std::make_unique<uxas::service::RoutePlannerVisibilityService>();}
+{auto svc = std::make_unique<uxas::service::SteeringService>();}
 
 // DO NOT REMOVE - USED TO AUTOMATICALLY ADD NEW SERVICE DUMMY INSTANCES
-{auto svc = uxas::stduxas::make_unique<uxas::service::StatusReportService>();}
-{auto svc = uxas::stduxas::make_unique<uxas::service::LoiterLeash>();}
+{auto svc = std::make_unique<uxas::service::StatusReportService>();}
+{auto svc = std::make_unique<uxas::service::LoiterLeash>();}
 
 
 #endif  //REGISTER_SERVICE_CODE

@@ -52,7 +52,7 @@ TaskTemplate::~TaskTemplate()
 
 
 bool
-TaskTemplate::configureTask(const pugi::xml_node& ndComponent)
+TaskTemplate::configureTask([[maybe_unused]] const pugi::xml_node& ndComponent)
 
 {
     bool isSuccess(true);
@@ -123,7 +123,7 @@ bool TaskTemplate::terminateTask()
     return (true);
 }
 
-bool TaskTemplate::processReceivedLmcpMessageTask(std::shared_ptr<avtas::lmcp::Object>& receivedLmcpObject)
+bool TaskTemplate::processReceivedLmcpMessageTask([[maybe_unused]] std::shared_ptr<avtas::lmcp::Object>& receivedLmcpObject)
 {
 //    if (afrl::cmasi::isKeyValuePair(receivedLmcpObject))
 //    {

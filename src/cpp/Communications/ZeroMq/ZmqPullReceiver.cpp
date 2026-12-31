@@ -8,6 +8,8 @@
 // ===============================================================================
 
 #include "ZmqPullReceiver.h"
+
+#include <memory>
 #include "ZmqGenericReceiver.h"
 #include "ZmqSocketBase.h"
 #include "ZmqSocketInitializer.h"
@@ -18,7 +20,7 @@ namespace communications {
 
 ZmqPullReceiver::ZmqPullReceiver()
     : ZmqReceiver{std::make_shared<ZmqSocketBase>(std::make_shared<ZmqSocketInitializer>(), zmq::socket_type::pull)},
-        m_receiver{stduxas::make_unique<ZmqGenericReceiver>(m_socket)}
+        m_receiver{std::make_unique<ZmqGenericReceiver>(m_socket)}
     {}
 
 bool ZmqPullReceiver::initialize(const std::string& address, bool isServer) {

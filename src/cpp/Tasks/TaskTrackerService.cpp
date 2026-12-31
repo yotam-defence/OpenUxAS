@@ -49,7 +49,7 @@ TaskTrackerService::TaskTrackerService()
 TaskTrackerService::~TaskTrackerService() { };
 
 bool
-TaskTrackerService::configure(const pugi::xml_node& serviceXmlNode)
+TaskTrackerService::configure(const pugi::xml_node& /*serviceXmlNode*/)
 {
     // track all vehicles
     addSubscriptionAddress(afrl::cmasi::EntityState::Subscription);

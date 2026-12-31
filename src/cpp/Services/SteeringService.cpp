@@ -13,7 +13,7 @@
 #include "FlatEarth.h"
 #include "UxAS_Log.h"
 #include "UxAS_Time.h"
-#include "stdUniquePtr.h"
+#include <memory>
 
 #include "uxas/messages/uxnative/SafeHeadingAction.h"
 #include "uxas/messages/task/UniqueAutomationRequest.h"
@@ -530,7 +530,7 @@ bool SteeringService::processReceivedLmcpMessage(std::unique_ptr<uxas::communica
 
             if(m_useSafeHeadingAction && !m_isHeadingControlledByTask)
             {
-                auto safeHeadingAction = uxas::stduxas::make_unique<uxas::messages::uxnative::SafeHeadingAction>();
+                auto safeHeadingAction = std::make_unique<uxas::messages::uxnative::SafeHeadingAction>();
                 safeHeadingAction->setVehicleID(pState->getID());
                 safeHeadingAction->setOperatingRegion(m_operatingRegion);
                 safeHeadingAction->setLeadAheadDistance(m_leadAheadDistance_m);
@@ -547,7 +547,7 @@ bool SteeringService::processReceivedLmcpMessage(std::unique_ptr<uxas::communica
             }
             else if(!m_isHeadingControlledByTask)
             {
-                auto pAction = uxas::stduxas::make_unique<afrl::cmasi::FlightDirectorAction>();
+                auto pAction = std::make_unique<afrl::cmasi::FlightDirectorAction>();
                 pAction->setSpeed(speed_mps);
                 pAction->setSpeedType(speedType);
                 pAction->setHeading(static_cast<float>(desiredHeading_deg)); // true heading in degrees
@@ -555,7 +555,7 @@ bool SteeringService::processReceivedLmcpMessage(std::unique_ptr<uxas::communica
                 pAction->setAltitudeType(pCurrentWp->getAltitudeType());
                 pAction->setClimbRate(pCurrentWp->getClimbRate());
 
-                auto pCommand = uxas::stduxas::make_unique<afrl::cmasi::VehicleActionCommand>();
+                auto pCommand = std::make_unique<afrl::cmasi::VehicleActionCommand>();
                 pCommand->setCommandID(getUniqueEntitySendMessageId());
                 pCommand->setVehicleID(m_vehicleID);
                 pCommand->getVehicleActionList().push_back(pAction.release());

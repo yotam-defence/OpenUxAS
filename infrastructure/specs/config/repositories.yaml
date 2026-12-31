@@ -3,7 +3,7 @@ amase:
   url: https://github.com/afrl-rq/OpenAMASE.git
   vcs: git
 cppzmq:
-  revision: v4.2.2
+  revision: v4.10.0
   url: https://github.com/zeromq/cppzmq.git
   vcs: git
 czmq:

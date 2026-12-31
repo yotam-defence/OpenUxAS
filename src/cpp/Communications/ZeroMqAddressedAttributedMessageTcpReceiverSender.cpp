@@ -12,7 +12,7 @@
 #include "UxAS_ConfigurationManager.h"
 #include "UxAS_Time.h"
 
-#include "stdUniquePtr.h"
+#include <memory>
 #include "UxAS_ZeroMQ.h"
 
 namespace uxas
@@ -71,7 +71,7 @@ ZeroMqAddressedAttributedMessageTcpReceiverSender::getNextMessage()
     // indefinitely until a requested event has occurred on at least one
     // zmq_pollitem_t. The resolution of timeout is 1 millisecond.
     std::lock_guard<std::mutex> lock(m_data_guard);
-    zmq::poll(&pollItems[0], 1, uxas::common::ConfigurationManager::getZeroMqReceiveSocketPollWaitTime_ms()); // wait time units are milliseconds
+    zmq::poll(&pollItems[0], 1, std::chrono::milliseconds(uxas::common::ConfigurationManager::getZeroMqReceiveSocketPollWaitTime_ms())); // wait time units are milliseconds
     if (pollItems[0].revents & ZMQ_POLLIN)
     {
         try
@@ -115,14 +115,12 @@ ZeroMqAddressedAttributedMessageTcpReceiverSender::getNextMessage()
                 UXAS_LOG_DEBUG_VERBOSE("ZeroMqAddressedAttributedMessageTcpReceiverSender::getNextMessage zero-length data frame indicating client connect/disconnect");
 
                 // if the identityFrame is already in the client list, assume this is a disconnect and remove from client list
-                size_t clientindex = 0;
                 bool alreadyconnected = false;
                 for(size_t k=0; k<m_clients.size(); k++)
                 {
                     if(zframe_eq(m_clients.at(k),identityFrame))
                     {
                         alreadyconnected = true;
-                        clientindex = k;
                         break;
                     }
                 }
@@ -179,7 +177,7 @@ ZeroMqAddressedAttributedMessageTcpReceiverSender::getNextMessage()
             {
                 UXAS_LOG_DEBUG_VERBOSE("ZeroMqAddressedAttributedMessageTcpReceiverSender::getNextMessage processing complete object string segment");
                 std::unique_ptr<uxas::communications::data::AddressedAttributedMessage> recvdTcpAddAttMsg
-                        = uxas::stduxas::make_unique<uxas::communications::data::AddressedAttributedMessage>();
+                        = std::make_unique<uxas::communications::data::AddressedAttributedMessage>();
                 if (recvdTcpAddAttMsg->setAddressAttributesAndPayloadFromDelimitedString(std::move(recvdTcpDataSegment)))
                 {
                     m_recvdMsgs.push_back( std::move(recvdTcpAddAttMsg) );
@@ -211,9 +209,9 @@ void
 ZeroMqAddressedAttributedMessageTcpReceiverSender::sendMessage(const std::string& address, const std::string& contentType, const std::string& descriptor, const std::string& payload)
 {
     std::unique_ptr<uxas::communications::data::AddressedAttributedMessage> message
-            = uxas::stduxas::make_unique<uxas::communications::data::AddressedAttributedMessage>();
+            = std::make_unique<uxas::communications::data::AddressedAttributedMessage>();
     message->setAddressAttributesAndPayload(address, contentType, descriptor, m_sourceGroup,
-                                           m_entityIdString, m_serviceIdString, std::move(payload));
+                                           m_entityIdString, m_serviceIdString, payload);
     sendAddressedAttributedMessage(std::move(message));
 };
 
@@ -244,7 +242,7 @@ ZeroMqAddressedAttributedMessageTcpReceiverSender::sendAddressedAttributedMessag
         {
             // force identity to server id according to http://api.zeromq.org/4-1:zmq-socket
             memset(serverid, 0, 256);
-            m_zmqSocket->getsockopt(ZMQ_IDENTITY, serverid, &serveridsize);
+            serveridsize = m_zmqSocket->get(zmq::sockopt::routing_id, zmq::buffer(serverid, serveridsize));
 
             zmq_send(*m_zmqSocket, serverid, serveridsize, ZMQ_SNDMORE);
             UXAS_LOG_DEBUG_VERBOSE("ZeroMqAddressedAttributedMessageTcpReceiverSender::sendAddressedAttributedMessage BEFORE sending TCP stream single-part message");
